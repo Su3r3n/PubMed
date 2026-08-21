@@ -28,6 +28,9 @@ public class ClickHouseConfig {
         Properties properties = new Properties();
         properties.setProperty("user", user);
         properties.setProperty("password", password);
+        properties.setProperty("compress", "0");
+        properties.setProperty("decompress", "1");
+        properties.setProperty("client_name", "biomed-backend-api");
         return new ClickHouseDataSource(url, properties);
     }
 

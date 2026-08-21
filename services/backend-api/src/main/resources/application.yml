@@ -29,7 +29,7 @@ spring:
 
 # 3. Кастомная конфигурация для ClickHouse
 clickhouse:
-  url: jdbc:ch://localhost:8123/biomed_analytics
+  url: jdbc:clickhouse:http://localhost:8123/biomed_analytics
   user: default
   password: ""
 
