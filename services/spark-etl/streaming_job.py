@@ -1,89 +1,89 @@
 import json
-import clickhouse_connect
+import urllib.request
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import from_json, col
 from pyspark.sql.types import StructType, StructField, StringType, ArrayType
 
+# 1. Схема статьи
 ARTICLE_SCHEMA = StructType([
-    StructField('article_id', StringType(), False),
-    StructField('title', StringType(), False),
-    StructField('abstract', StringType(), True),
-    StructField('authors', ArrayType(StringType()), True),
-    StructField('pub_date', StringType(), True),
-    StructField('source', StringType(), True),
-    StructField('ingested_at', StringType(), True),
+    StructField("article_id", StringType(), False),
+    StructField("title", StringType(), False),
+    StructField("abstract", StringType(), True),
+    StructField("authors", ArrayType(StringType()), True),
+    StructField("pub_date", StringType(), True),
+    StructField("source", StringType(), True),
+    StructField("ingested_at", StringType(), True)
 ])
 
-def get_clickhouse_client():
-    """Подключение к ClickHouse HTTP интерфейсу"""
-    return clickhouse_connect.get_client(
-        host='localhost',
-        port=8123,
-        username='default',
-        password='',
-        database='biomed_analytics',
-    )
+
+def insert_to_clickhouse(rows):
+    """Отправка пачки JSON-строк напрямую в ClickHouse HTTP API"""
+    url = "http://clickhouse:8123/?query=INSERT%20INTO%20biomed_analytics.articles%20FORMAT%20JSONEachRow"
+
+    payload = []
+    for r in rows:
+        payload.append(json.dumps({
+            "article_id": r['article_id'],
+            "title": r['title'],
+            "abstract": r['abstract'] or "",
+            "authors": r['authors'] or [],
+            "pub_date": r['pub_date'] or "",
+            "source": r['source'] or "",
+            "ingested_at": r['ingested_at'] or ""
+        }))
+
+    data = "\n".join(payload).encode('utf-8')
+    req = urllib.request.Request(url, data=data, method='POST')
+
+    with urllib.request.urlopen(req) as resp:
+        if resp.status != 200:
+            raise RuntimeError(f"ClickHouse HTTP error: {resp.status}")
+
 
 def process_batch(batch_df, batch_id):
-    """
-    Обработчик микро-батча:
-        1.Silver: Запись распарсенных данных в ClickHouse
-    """
     count = batch_df.count()
     if count == 0:
         return
 
-    print(f"\n[]Spark Batch {batch_id} Processing {count} articles")
+    print(f"\n[Spark Batch {batch_id}] Processing {count} articles...", flush=True)
 
-    rows=batch_df.collect()
-    data_to_insert=[]
+    rows = batch_df.collect()
+    insert_to_clickhouse(rows)
 
-    for r in rows:
-        data_to_insert.append([
-            r['article_id'],
-            r['title'],
-            r['abstract'] or '',
-            r['authors'] or [],
-            r['pub_date'] or '',
-            r['source'] or '',
-            r['ingested_at'] or '',
-        ])
-    ch_client = get_clickhouse_client()
-    ch_client.insert(
-        table='articles',
-        data=data_to_insert,
-        column_names=['article_id', 'title', 'abstract', 'authors', 'pub_date', 'source', 'ingested_at'],
-    )
-    print(f"Spark Batch {batch_id} Succesfully loaded {count} rows in ClickHouse")
+    print(f"[Spark Batch {batch_id}] Successfully loaded {count} rows into ClickHouse!", flush=True)
+
 
 def main():
-    print("Initializing Apache Spark Session")
+    print("Initializing Apache Spark in Docker...", flush=True)
 
-    spark= SparkSession.builder \
-        .appName("BioMed-Pubmed-Stream-ETL") \
+    spark = SparkSession.builder \
+        .appName("BioMed-PubMed-Stream-ETL") \
         .master("local[*]") \
-        .config("spark.jars.packages","org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1") \
         .config("spark.sql.shuffle.partitions", "2") \
         .getOrCreate()
+
     spark.sparkContext.setLogLevel("WARN")
-    print("Spark initialized. Connecting to Kafka topic 'raw-articles'...")
-    # 2. Чтение потока из Kafka
+    print("Spark initialized. Connecting to Kafka topic 'raw-articles'...", flush=True)
+
     kafka_stream = spark.readStream \
         .format("kafka") \
-        .option("kafka.bootstrap.servers", "localhost:9092") \
+        .option("kafka.bootstrap.servers", "kafka:29092") \
         .option("subscribe", "raw-articles") \
         .option("startingOffsets", "earliest") \
         .load()
-    # 3. Парсинг JSON из поля 'value'
+
     parsed_stream = kafka_stream \
         .selectExpr("CAST(value AS STRING) as json_payload") \
         .select(from_json(col("json_payload"), ARTICLE_SCHEMA).alias("data")) \
         .select("data.*")
-    # 4. Запуск Structured Streaming с микробатчами (foreachBatch)
+
     query = parsed_stream.writeStream \
         .foreachBatch(process_batch) \
         .start()
-    print("Spark Structured Streaming is RUNNING. Waiting for new data...")
+
+    print("Spark Structured Streaming is RUNNING. Waiting for new data...", flush=True)
     query.awaitTermination()
+
+
 if __name__ == "__main__":
     main()

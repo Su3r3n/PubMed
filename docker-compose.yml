@@ -98,6 +98,23 @@ services:
     networks:
       - biomed-net
 
+    # 6. SPARK STREAMING ETL
+  spark-etl:
+    image: apache/spark:3.5.1
+    container_name: biomed-spark-etl
+    depends_on:
+      - kafka
+      - clickhouse
+    volumes:
+      - ./services/spark-etl:/app
+    user: root
+    command: >
+      /opt/spark/bin/spark-submit 
+      --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1 
+      /app/streaming_job.py
+    networks:
+      - biomed-net
+
 networks:
   biomed-net:
     driver: bridge

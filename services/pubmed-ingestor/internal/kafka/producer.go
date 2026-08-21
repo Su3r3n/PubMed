@@ -17,17 +17,19 @@ type Producer struct {
 func NewProducer(brokers []string, rawTopic, dlqTopic string) *Producer {
 	return &Producer{
 		rawWriter: &kafka.Writer{
-			Addr:         kafka.TCP(brokers...),
-			Topic:        rawTopic,
-			Balancer:     &kafka.Hash{},
-			BatchTimeout: 50 * time.Millisecond,
-			RequiredAcks: kafka.RequireOne,
+			Addr:                   kafka.TCP(brokers...),
+			Topic:                  rawTopic,
+			Balancer:               &kafka.Hash{},
+			BatchTimeout:           50 * time.Millisecond,
+			RequiredAcks:           kafka.RequireOne,
+			AllowAutoTopicCreation: true,
 		},
 		dlqWriter: &kafka.Writer{
-			Addr:         kafka.TCP(brokers...),
-			Topic:        dlqTopic,
-			Balancer:     &kafka.LeastBytes{},
-			BatchTimeout: 50 * time.Millisecond,
+			Addr:                   kafka.TCP(brokers...),
+			Topic:                  dlqTopic,
+			Balancer:               &kafka.LeastBytes{},
+			BatchTimeout:           50 * time.Millisecond,
+			AllowAutoTopicCreation: true,
 		},
 	}
 }
