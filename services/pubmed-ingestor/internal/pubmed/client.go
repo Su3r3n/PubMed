@@ -2,6 +2,7 @@ package pubmed
 
 import (
 	"context"
+	"data_ingestion_service/internal/model"
 	"encoding/json"
 	"fmt"
 	"math"
@@ -10,8 +11,6 @@ import (
 	"net/url"
 	"strings"
 	"time"
-
-	"data_ingestion_service/internal/model"
 
 	"golang.org/x/time/rate"
 )
@@ -29,12 +28,20 @@ func NewClient(baseURL, apiKey string, rps int, timeout time.Duration, maxRetrie
 		baseURL:    baseURL,
 		apiKey:     apiKey,
 		httpClient: &http.Client{Timeout: timeout},
-		limiter:    rate.NewLimiter(rate.Limit(rps), 1), // Единый лимитер на все воркеры
+		limiter:    rate.NewLimiter(rate.Limit(rps), 1),
 		maxRetries: maxRetries,
 	}
 }
 
-// Search выполняет ESearch и возвращает общее количество результатов (Count)
+func (c *Client) addDefaultParams(params *url.Values) {
+	params.Add("tool", "biomed_rag_hub")
+	params.Add("email", "dev@example.com")
+	if c.apiKey != "" {
+		params.Add("api_key", c.apiKey)
+	}
+}
+
+// Search выполняет ESearch и возвращает общее количество результатов
 func (c *Client) Search(ctx context.Context, term string) (int, error) {
 	endpoint := fmt.Sprintf("%s/esearch.fcgi", c.baseURL)
 
@@ -43,9 +50,7 @@ func (c *Client) Search(ctx context.Context, term string) (int, error) {
 	params.Add("term", term)
 	params.Add("retmode", "json")
 	params.Add("rettype", "count")
-	if c.apiKey != "" {
-		params.Add("api_key", c.apiKey)
-	}
+	c.addDefaultParams(&params)
 
 	reqURL := fmt.Sprintf("%s?%s", endpoint, params.Encode())
 
@@ -65,7 +70,7 @@ func (c *Client) Search(ctx context.Context, term string) (int, error) {
 	return count, nil
 }
 
-// FetchIDs возвращает список PMID для переданного смещения (retstart) и размера (retmax)
+// FetchIDs возвращает список PMID
 func (c *Client) FetchIDs(ctx context.Context, job model.FetchJob) ([]string, error) {
 	endpoint := fmt.Sprintf("%s/esearch.fcgi", c.baseURL)
 
@@ -75,9 +80,7 @@ func (c *Client) FetchIDs(ctx context.Context, job model.FetchJob) ([]string, er
 	params.Add("retstart", fmt.Sprintf("%d", job.RetStart))
 	params.Add("retmax", fmt.Sprintf("%d", job.RetMax))
 	params.Add("retmode", "json")
-	if c.apiKey != "" {
-		params.Add("api_key", c.apiKey)
-	}
+	c.addDefaultParams(&params)
 
 	reqURL := fmt.Sprintf("%s?%s", endpoint, params.Encode())
 
@@ -94,7 +97,7 @@ func (c *Client) FetchIDs(ctx context.Context, job model.FetchJob) ([]string, er
 	return result.ESearchResult.IdList, nil
 }
 
-// FetchSummaries забирает детальные данные по пачке PMID через ESummary
+// FetchSummaries забирает метаданные статей
 func (c *Client) FetchSummaries(ctx context.Context, ids []string) ([]model.Article, error) {
 	if len(ids) == 0 {
 		return nil, nil
@@ -106,9 +109,7 @@ func (c *Client) FetchSummaries(ctx context.Context, ids []string) ([]model.Arti
 	params.Add("db", "pubmed")
 	params.Add("id", strings.Join(ids, ","))
 	params.Add("retmode", "json")
-	if c.apiKey != "" {
-		params.Add("api_key", c.apiKey)
-	}
+	c.addDefaultParams(&params)
 
 	reqURL := fmt.Sprintf("%s?%s", endpoint, params.Encode())
 
@@ -156,12 +157,10 @@ func (c *Client) FetchSummaries(ctx context.Context, ids []string) ([]model.Arti
 	return articles, nil
 }
 
-// doWithRetry инкапсулирует Rate Limiter, HTTP-запрос и Exponential Backoff с Jitter
 func (c *Client) doWithRetry(ctx context.Context, reqURL string, target any) error {
 	var lastErr error
 
 	for attempt := 0; attempt < c.maxRetries; attempt++ {
-		// Ограничение скорости (Rate Limit)
 		if err := c.limiter.Wait(ctx); err != nil {
 			return err
 		}
@@ -170,6 +169,7 @@ func (c *Client) doWithRetry(ctx context.Context, reqURL string, target any) err
 		if err != nil {
 			return err
 		}
+		req.Header.Set("User-Agent", "BioMedRagHub/1.0 (mailto:dev@example.com)")
 
 		resp, err := c.httpClient.Do(req)
 		if err == nil {
@@ -180,16 +180,15 @@ func (c *Client) doWithRetry(ctx context.Context, reqURL string, target any) err
 			resp.Body.Close()
 			lastErr = fmt.Errorf("http error: status %d", resp.StatusCode)
 
-			// 4xx ошибки не ретраим
-			if resp.StatusCode >= 400 && resp.StatusCode < 500 {
+			if resp.StatusCode >= 400 && resp.StatusCode < 500 && resp.StatusCode != http.StatusTooManyRequests {
 				return lastErr
 			}
 		} else {
 			lastErr = err
 		}
 
-		// Exponential Backoff с Jitter: 1s, 2s, 4s... + random jitter
-		backoff := time.Duration(math.Pow(2, float64(attempt))) * time.Second
+		// При 429 делаем паузу с Backoff: 2s, 4s, 8s...
+		backoff := time.Duration(math.Pow(2, float64(attempt+1))) * time.Second
 		jitter := time.Duration(rand.Intn(500)) * time.Millisecond
 		sleepTime := backoff + jitter
 
