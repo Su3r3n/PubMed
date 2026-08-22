@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: backend-api
+
+  # 1. Основная БД: PostgreSQL (pgvector)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/biomed_db
+    username: postgres
+    password: postgrespassword
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # 2. Кеш: Redis
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+
+# 3. Кастомная конфигурация для ClickHouse
+clickhouse:
+  url: jdbc:clickhouse:http://localhost:8123/biomed_analytics
+  user: default
+  password: ""
+
+# 4. Swagger / OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
