@@ -1,3 +1,6 @@
 go 1.26.5
 
-use ./services/pubmed-ingestor
+use (
+	./services/pubmed-ingestor
+	./services/biosample-harvester
+)

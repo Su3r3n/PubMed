@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written fixture in the shape of an EFetch db=biosample response.
+     Values are invented; compare with a real response once harvested. -->
+<BioSampleSet>
+  <BioSample access="public" publication_date="2021-03-02T00:00:00.000" last_update="2021-03-02T00:00:00.000" submission_date="2021-02-15T10:11:12.000" id="17654321" accession="SAMN17654321">
+    <Ids>
+      <Id db="BioSample" is_primary="1">SAMN17654321</Id>
+    </Ids>
+    <Description>
+      <Title>Stool sample, donor 7</Title>
+      <Organism taxonomy_id="408170" taxonomy_name="human gut metagenome">
+        <OrganismName>human gut metagenome</OrganismName>
+      </Organism>
+    </Description>
+    <Owner><Name>Example lab</Name></Owner>
+    <Models><Model>MIMS.me.human-gut.6.0</Model></Models>
+    <Package display_name="MIMS: metagenome/environmental, human-gut; version 6.0">MIMS.me.human-gut.6.0</Package>
+    <Attributes>
+      <Attribute attribute_name="collection_date" harmonized_name="collection_date" display_name="collection date">2019-06-04</Attribute>
+      <Attribute attribute_name="geo_loc_name" harmonized_name="geo_loc_name" display_name="geographic location">Japan: Shizuoka</Attribute>
+      <Attribute attribute_name="lat_lon" harmonized_name="lat_lon" display_name="latitude and longitude">34.98 N 138.38 E</Attribute>
+      <Attribute attribute_name="env_broad_scale" harmonized_name="env_broad_scale" display_name="broad-scale environmental context">human-associated habitat [ENVO:00009003]</Attribute>
+      <Attribute attribute_name="env_local_scale" harmonized_name="env_local_scale" display_name="local-scale environmental context">human gut</Attribute>
+      <Attribute attribute_name="env_medium" harmonized_name="env_medium" display_name="environmental medium">feces [ENVO:00002003]</Attribute>
+      <Attribute attribute_name="Isolation source" harmonized_name="isolation_source" display_name="isolation source">Stool</Attribute>
+    </Attributes>
+  </BioSample>
+  <BioSample access="public" submission_date="2020-11-01T00:00:00.000" id="99" accession="SAMEA99">
+    <Description>
+      <Organism taxonomy_id="410658" taxonomy_name="soil metagenome"/>
+    </Description>
+    <Package display_name="Generic">Generic.1.0</Package>
+    <Attributes>
+      <Attribute attribute_name="collection date" harmonized_name="collection_date">missing</Attribute>
+      <Attribute attribute_name="sample type">rhizosphere soil</Attribute>
+      <Attribute attribute_name="geographic location (country and/or sea)" harmonized_name="geo_loc_name">not collected</Attribute>
+    </Attributes>
+  </BioSample>
+</BioSampleSet>

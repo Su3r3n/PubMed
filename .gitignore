@@ -7,3 +7,9 @@ services/*/.env
 .idea/
 .vscode/
 bin/
+
+# biosample-harvester: raw data is re-downloadable, not versioned
+data/
+results/samples.csv
+__pycache__/
+.pytest_cache/
