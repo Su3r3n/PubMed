@@ -1,0 +1,9 @@
+check,n,share
+Environment described at all,13547,0.8466875
+Environment maps to a category,12570,0.785625
+Category agrees with organism name,12490,0.780625
+All three MIxS env_* fields filled,4805,0.3003125
+Valid collection_date (ISO or legacy),14967,0.9354375
+Geographic location filled,15686,0.980375
+Valid MIxS lat_lon,9335,0.5834375
+All criteria combined (reusable),3587,0.2241875

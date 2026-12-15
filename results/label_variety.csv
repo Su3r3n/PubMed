@@ -1,11 +1,17 @@
 habitat,samples,raw_strings,distinct_spellings
-feces,1787,10,6
-seawater,1108,7,4
-sediment,965,7,6
-oral,822,7,6
-freshwater,627,8,7
-soil,566,7,5
-water (unspecified),93,3,3
-wastewater,89,3,3
-gut content,44,2,2
-plant,24,1,1
+feces,1242,72,42
+oral,789,83,62
+seawater,749,60,31
+sediment,637,98,68
+soil,619,109,73
+water (unspecified),449,54,43
+freshwater,423,77,47
+wastewater,377,36,23
+gut content,137,57,46
+plant,26,11,9
+host tissue,24,11,11
+food,10,8,8
+air or dust,5,3,2
+respiratory,4,2,2
+skin,1,1,1
+urogenital,1,1,1

@@ -1,0 +1,10 @@
+,n,with_bioproject,unique_bioprojects,top10_samples,top10_share
+freshwater metagenome,2000,1588,752,162,0.081
+human gut metagenome,2000,1030,667,136,0.068
+human oral metagenome,2000,1140,434,204,0.102
+marine metagenome,2000,867,477,122,0.061
+mouse gut metagenome,2000,1280,886,113,0.057
+sediment metagenome,2000,1459,781,153,0.076
+soil metagenome,2000,1488,1269,53,0.026
+wastewater metagenome,2000,1573,297,841,0.420
+ALL,16000,10425,5517,892,0.056

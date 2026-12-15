@@ -1,0 +1,52 @@
+habitat_field,label,samples
+env_medium,envo:02000140,119
+isolation_source,bin at station kt fdz147,116
+isolation_source,environmental source,111
+isolation_source,vineyard,107
+isolation_source,bin at station kt fdz140,87
+isolation_source,bin at station dt fdz183,78
+env_broad_scale,wetland biome,76
+isolation_source,bin at station kt fdz128,69
+env_broad_scale,envo:000004287,48
+isolation_source,environmental,25
+isolation_source,mice,24
+isolation_source,bin at station dt fdz177,18
+env_medium,envo:00002001,16
+env_medium,envo:00002003,11
+isolation_source,wound,10
+isolation_source,pus,8
+env_medium,extraction kit reagent,6
+isolation_source,c2,2
+isolation_source,nr03,2
+isolation_source,pr06,2
+isolation_source,titagarh stp,2
+isolation_source,pr03,2
+isolation_source,pr05,2
+isolation_source,pr02,2
+isolation_source,nr02,2
+isolation_source,nr01,2
+isolation_source,nr05,2
+isolation_source,nr06,2
+isolation_source,pr04,2
+isolation_source,pr01,2
+isolation_source,nr04,2
+isolation_source,ba,1
+isolation_source,bb,1
+isolation_source,bd,1
+env_medium,halite grains,1
+isolation_source,ck,1
+isolation_source,c1,1
+isolation_source,bc,1
+isolation_source,f1,1
+isolation_source,f3,1
+isolation_source,lai,1
+isolation_source,gu,1
+isolation_source,f2,1
+isolation_source,nr07,1
+isolation_source,f4,1
+isolation_source,pla microplastic surfaces,1
+isolation_source,ntc,1
+isolation_source,stp,1
+isolation_source,prnrog,1
+isolation_source,pr07,1
+isolation_source,the surface of pbat microplastics,1
