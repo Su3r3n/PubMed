@@ -31,6 +31,17 @@ STAGES = [
     ("reusable", "+ valid date, place and lat/lon"),
 ]
 
+INDEPENDENT_CHECKS = [
+    ("env_described", "Environment described at all"),
+    ("env_mapped", "Environment maps to a category"),
+    ("env_consistent", "Category agrees with organism name"),
+    ("triad_complete", "All three MIxS env_* fields filled"),
+    ("date_valid", "Valid collection_date (ISO or legacy)"),
+    ("has_geo_loc_name", "Geographic location filled"),
+    ("latlon_valid", "Valid MIxS lat_lon"),
+    ("reusable", "All criteria combined (reusable)"),
+]
+
 
 def md_table(df: pd.DataFrame, index: bool = True) -> str:
     """Markdown table without the optional 'tabulate' dependency."""
@@ -52,9 +63,12 @@ def per_sample(records: list[dict]) -> pd.DataFrame:
         a = r.get("attributes") or {}
         cat, field, raw = habitat(a)
         org = r.get("organism") or r.get("query") or ""
+        sub_date = str(r.get("submission_date") or "").strip()
+        sub_year = sub_date[:4] if len(sub_date) >= 4 and sub_date[:4].isdigit() else "unknown"
         row = {
             "accession": r["accession"],
             "organism": org,
+            "submission_year": sub_year,
             "package": r.get("package", ""),
             "mims_package": str(r.get("package", "")).startswith(("MIMS", "MIGS", "MIMARKS")),
             "habitat": cat,
@@ -67,15 +81,17 @@ def per_sample(records: list[dict]) -> pd.DataFrame:
             row[f"has_{fld}"] = not is_missing(a.get(fld))
         for fld in ENV_TRIAD:
             row[f"envo_{fld}"] = uses_envo(a.get(fld))
+        row["date_valid"] = row["date_quality"] in ("iso", "legacy")
+        row["latlon_valid"] = row["latlon_quality"] == "valid"
         row["env_described"] = any(not is_missing(a.get(s)) for s in HABITAT_SOURCES)
         row["env_mapped"] = cat is not None
         expected = EXPECTED.get(org)
         row["env_consistent"] = row["env_mapped"] and (expected is None or cat in expected)
         row["triad_complete"] = all(row[f"has_{f}"] for f in ENV_TRIAD)
         row["reusable"] = (row["env_consistent"] and row["triad_complete"]
-                           and row["date_quality"] in ("iso", "legacy")
+                           and row["date_valid"]
                            and row["has_geo_loc_name"]
-                           and row["latlon_quality"] == "valid")
+                           and row["latlon_valid"])
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -89,6 +105,31 @@ def funnel(df: pd.DataFrame) -> pd.DataFrame:
             mask &= df[key]
         out.append({"stage": label, "n": int(mask.sum()), "share": mask.mean()})
     return pd.DataFrame(out)
+
+
+def independent_checks(df: pd.DataFrame) -> pd.DataFrame:
+    """Share of all samples passing each check independently (order-free)."""
+    return pd.DataFrame([
+        {"check": label, "n": int(df[key].sum()), "share": df[key].mean()}
+        for key, label in INDEPENDENT_CHECKS
+    ])
+
+
+def by_year(df: pd.DataFrame) -> pd.DataFrame:
+    """Per-submission-year breakdown without assuming trend comparability."""
+    g = df.groupby("submission_year").agg(
+        n=("accession", "size"),
+        env_mapped=("env_mapped", "mean"),
+        env_consistent=("env_consistent", "mean"),
+        triad_complete=("triad_complete", "mean"),
+        latlon_valid=("latlon_valid", "mean"),
+        reusable=("reusable", "mean"),
+        reusable_n=("reusable", "sum"),
+    )
+    g["n"] = g["n"].astype(int)
+    g["reusable_n"] = g["reusable_n"].astype(int)
+    order = sorted(g.index, key=lambda y: (y == "unknown", y))
+    return g.loc[order]
 
 
 def by_organism(df: pd.DataFrame) -> pd.DataFrame:
@@ -124,13 +165,17 @@ def label_variety(df: pd.DataFrame, records: list[dict]) -> pd.DataFrame:
                .sort_values("samples", ascending=False))
 
 
-def plot_funnel(f: pd.DataFrame, path: Path, title: str) -> None:
-    fig, ax = plt.subplots(figsize=(8, 3.8))
-    y = range(len(f))[::-1]
-    ax.barh(list(y), f["share"] * 100, color="#2468b3", height=0.62)
-    for yi, (_, r) in zip(y, f.iterrows()):
+def _plot_barh(df: pd.DataFrame, label_col: str, path: Path, title: str,
+               highlight_last: bool = False) -> None:
+    fig, ax = plt.subplots(figsize=(8, max(3.6, 0.45 * len(df) + 1.1)))
+    y = list(range(len(df)))[::-1]
+    colors = ["#2468b3"] * len(df)
+    if highlight_last and colors:
+        colors[-1] = "#1b4370"
+    ax.barh(y, df["share"] * 100, color=colors, height=0.62)
+    for yi, (_, r) in zip(y, df.iterrows()):
         ax.text(r["share"] * 100 + 1, yi, f"{r['share']:.0%}  (n={r['n']:,})", va="center", fontsize=9)
-    ax.set_yticks(list(y), f["stage"])
+    ax.set_yticks(y, df[label_col])
     ax.set_xlim(0, 128)
     ax.set_xlabel("Share of samples, %")
     ax.set_title(title, loc="left", fontsize=11)
@@ -138,6 +183,14 @@ def plot_funnel(f: pd.DataFrame, path: Path, title: str) -> None:
     fig.tight_layout()
     fig.savefig(path, dpi=200)
     plt.close(fig)
+
+
+def plot_funnel(f: pd.DataFrame, path: Path, title: str) -> None:
+    _plot_barh(f, "stage", path, title)
+
+
+def plot_independent_checks(ind: pd.DataFrame, path: Path, title: str) -> None:
+    _plot_barh(ind, "check", path, title, highlight_last=True)
 
 
 def plot_completeness(org: pd.DataFrame, path: Path) -> None:
@@ -171,7 +224,9 @@ def main() -> None:
     records = load(Path(args.inp))
     df = per_sample(records)
     f = funnel(df)
+    ind = independent_checks(df)
     org = by_organism(df)
+    yr = by_year(df)
     variety = label_variety(df, records)
     unmapped = (df[df["habitat"].isna() & df["habitat_raw"].notna()]
                 .assign(label=lambda d: d["habitat_raw"].map(normalize_label))
@@ -180,10 +235,14 @@ def main() -> None:
 
     df.to_csv(out / "samples.csv", index=False)
     f.to_csv(out / "funnel.csv", index=False)
+    ind.to_csv(out / "independent_checks.csv", index=False)
     org.to_csv(out / "by_organism.csv", float_format="%.3f")
+    yr.to_csv(out / "by_year.csv", float_format="%.3f")
     variety.to_csv(out / "label_variety.csv")
     unmapped.to_csv(out / "unmapped_labels.csv", index=False)
     plot_funnel(f, out / "funnel.png", f"How many of {len(df):,} metagenome BioSamples are reusable?")
+    plot_independent_checks(ind, out / "independent_checks.png",
+                            f"Share of {len(df):,} samples passing each check independently")
     plot_completeness(org, out / "completeness.png")
 
     raw_medium = sum(1 for r in records if not is_missing((r.get("attributes") or {}).get("env_medium")))
@@ -208,9 +267,18 @@ def main() -> None:
         "",
         md_table(f.assign(share=f["share"].map("{:.1%}".format)), index=False),
         "",
+        "## Independent check pass rates",
+        "",
+        md_table(ind.assign(share=ind["share"].map("{:.1%}".format)), index=False),
+        "",
         "## By metagenome type",
         "",
         md_table(org[["n", "env_mapped", "env_consistent", "latlon_valid", "reusable"]]
+                 .astype(object).map(lambda v: f"{v:.0%}" if isinstance(v, float) else v)),
+        "",
+        "## By submission year",
+        "",
+        md_table(yr[["n", "env_mapped", "triad_complete", "latlon_valid", "reusable", "reusable_n"]]
                  .astype(object).map(lambda v: f"{v:.0%}" if isinstance(v, float) else v)),
         "",
         f"Top unmapped labels are in `unmapped_labels.csv` ({len(unmapped):,} distinct).",

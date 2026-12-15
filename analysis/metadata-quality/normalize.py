@@ -6,6 +6,7 @@ cleaning step must be easy to audit and argue with.
 """
 from __future__ import annotations
 
+import math
 import re
 
 # MIxS core fields every metagenome sample is expected to carry.
@@ -20,15 +21,18 @@ HABITAT_SOURCES = ["env_medium", "isolation_source", "env_local_scale",
 
 # INSDC "missing value" vocabulary plus the variants seen in practice.
 _NULL_RE = re.compile(
-    r"^\s*(missing|not applicable|not collected|not provided|restricted access|"
-    r"n/?a|na|none|null|unknown|unspecified|not available|not determined)\b"
-    r"|^\s*[-.?]+\s*$",
+    r"^\s*(missing|not[\s_]+applicable|not[\s_]+collected|not[\s_]+provided|"
+    r"restricted[\s_]+access|n\s*/\s*a|na|none|null|unknown|unspecified|"
+    r"not[\s_]+available|not[\s_]+determined)\b"
+    r"|^\s*[-–—.?]+\s*$",
     re.I,
 )
 
 
 def is_missing(value: object) -> bool:
     if value is None:
+        return True
+    if isinstance(value, float) and math.isnan(value):
         return True
     s = str(value).strip()
     return s == "" or bool(_NULL_RE.match(s))

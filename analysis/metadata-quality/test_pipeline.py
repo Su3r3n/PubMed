@@ -5,8 +5,9 @@ import sys
 import analyze
 
 
-def _rec(acc, org, **attrs):
-    return {"accession": acc, "organism": org, "package": "MIMS.me.test", "attributes": attrs}
+def _rec(acc, org, sub_date="2024-05-01T00:00:00Z", **attrs):
+    return {"accession": acc, "organism": org, "submission_date": sub_date,
+            "package": "MIMS.me.test", "attributes": attrs}
 
 
 GOOD = dict(collection_date="2019-06-04", geo_loc_name="Japan", lat_lon="35.0 N 139.0 E",
@@ -14,12 +15,14 @@ GOOD = dict(collection_date="2019-06-04", geo_loc_name="Japan", lat_lon="35.0 N 
             env_local_scale="human gut", env_medium="feces [ENVO:00002003]")
 
 RECORDS = [
-    _rec("S1", "human gut metagenome", **GOOD),                                  # reusable
-    _rec("S2", "human gut metagenome", **{**GOOD, "lat_lon": "35.0, 139.0"}),    # bad lat_lon
-    _rec("S3", "human gut metagenome", env_medium="Stool"),                     # mapped, triad incomplete
-    _rec("S4", "soil metagenome", **{**GOOD, "env_medium": "feces"}),           # inconsistent
-    _rec("S5", "soil metagenome", isolation_source="biofilm"),                  # unmapped
-    _rec("S6", "soil metagenome", collection_date="missing"),                   # nothing described
+    _rec("S1", "human gut metagenome", sub_date="2023-01-10", **GOOD),            # reusable
+    _rec("S2", "human gut metagenome", sub_date="2024-02-10",
+         **{**GOOD, "lat_lon": "35.0, 139.0"}),                                  # bad lat_lon
+    _rec("S3", "human gut metagenome", sub_date="2024-03-10", env_medium="Stool"), # mapped, triad incomplete
+    _rec("S4", "soil metagenome", sub_date="2024-04-10",
+         **{**GOOD, "env_medium": "feces"}),                                      # inconsistent (has triad!)
+    _rec("S5", "soil metagenome", sub_date="2025-05-10", isolation_source="biofilm"),  # unmapped
+    _rec("S6", "soil metagenome", sub_date="", collection_date="missing"),       # nothing described
 ]
 
 
@@ -33,6 +36,16 @@ def test_funnel_counts(tmp_path, monkeypatch):
     f = analyze.pd.read_csv(out / "funnel.csv")
     assert f["n"].tolist() == [6, 5, 4, 3, 2, 1]
 
+    ind = analyze.pd.read_csv(out / "independent_checks.csv").set_index("check")
+    # S1, S2, S4 all have the env_* triad filled (funnel only kept 2 after consistency).
+    assert ind.loc["All three MIxS env_* fields filled", "n"] == 3
+    assert ind.loc["All criteria combined (reusable)", "n"] == 1
+
+    yr = analyze.pd.read_csv(out / "by_year.csv", index_col=0)
+    assert int(yr.loc["2023", "reusable_n"]) == 1
+    assert int(yr.loc["2024", "n"]) == 3
+    assert "unknown" in yr.index
+
     org = analyze.pd.read_csv(out / "by_organism.csv", index_col=0)
     assert org.loc["ALL", "n"] == 6
     assert abs(org.loc["human gut metagenome", "reusable"] - 1 / 3) < 1e-3
@@ -40,5 +53,27 @@ def test_funnel_counts(tmp_path, monkeypatch):
     unmapped = analyze.pd.read_csv(out / "unmapped_labels.csv")
     assert unmapped["label"].tolist() == ["biofilm"]
 
-    for name in ["funnel.png", "completeness.png", "summary.md", "samples.csv"]:
+    for name in ["funnel.png", "independent_checks.png", "completeness.png", "summary.md", "samples.csv"]:
         assert (out / name).stat().st_size > 0
+
+
+def test_placeholders_are_unfilled_everywhere():
+    placeholders = [
+        "  MISSING  ", "Not Collected", "not applicable", "NOT PROVIDED",
+        " NA ", " n/a ", "Unknown", " - ", "   ", "",
+    ]
+    recs = [
+        _rec(f"P{i}", "soil metagenome",
+             collection_date=ph, geo_loc_name=ph, lat_lon=ph,
+             env_broad_scale=ph, env_local_scale=ph, env_medium=ph,
+             isolation_source=ph)
+        for i, ph in enumerate(placeholders)
+    ]
+    df = analyze.per_sample(recs)
+    for col in ["has_collection_date", "has_geo_loc_name", "has_lat_lon",
+                "has_env_broad_scale", "has_env_local_scale", "has_env_medium",
+                "env_described", "env_mapped", "env_consistent",
+                "triad_complete", "date_valid", "latlon_valid", "reusable"]:
+        assert not df[col].any(), f"placeholder leaked into {col}"
+    assert (df["date_quality"] == "missing").all()
+    assert (df["latlon_quality"] == "missing").all()

@@ -1,12 +1,27 @@
 """Run with:  python -m pytest analysis/metadata-quality"""
+import math
+
 from normalize import (date_quality, habitat, is_missing, latlon_quality,
                        normalize_label, uses_envo)
 
 
 def test_missing_values():
-    for v in [None, "", "missing", "Missing: control sample", "not collected",
-              "N/A", "NA", "unknown", "-"]:
-        assert is_missing(v), v
+    placeholders = [
+        None, "", "   ", float("nan"), math.nan,
+        "missing", "MISSING", "  Missing  ", "Missing: control sample",
+        "not collected", "  NOT COLLECTED  ", "not  collected", "not_collected",
+        "not applicable", "Not Applicable", "not_applicable",
+        "not provided", "  not  provided ", "not_provided",
+        "NA", "na", " NA ", "N/A", "n/a", "  n / a  ",
+        "unknown", "UNKNOWN", " Unknown ",
+        "-", " - ", "–", "...", "?",
+    ]
+    for v in placeholders:
+        assert is_missing(v), repr(v)
+        assert not uses_envo(v), repr(v)
+        assert date_quality(v) == "missing", repr(v)
+        assert latlon_quality(v) == "missing", repr(v)
+        assert habitat({"env_medium": v, "isolation_source": v}) == (None, None, None), repr(v)
     for v in ["Nagano", "nasal swab", "2019", "feces"]:
         assert not is_missing(v), v
 
