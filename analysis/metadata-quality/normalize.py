@@ -40,16 +40,16 @@ def is_missing(value: object) -> bool:
 HABITAT_RULES: list[tuple[str, re.Pattern]] = [(c, re.compile(p, re.I)) for c, p in [
     ("feces",        r"\b(feces|faeces|fecal|faecal|stool|excrement|dung|manure)\b"),
     ("gut content",  r"\b(gut|intestin\w*|colon\w*|c(a)?ecum|caecal|cecal|ileum|ileal|jejun\w*|rumen|digesta|gastrointestinal)\b"),
-    ("oral",         r"\b(saliva|oral|mouth|dental|plaque|tongue|(sub|supra)gingival|tooth|teeth)\b"),
+    ("oral",         r"\b(saliva|oral|mouth|dental|plaque|tongue|(sub|supra)?gingiv\w*|tooth|teeth|oropharyn\w*|palate|cheek|buccal)\b"),
     ("skin",         r"\b(skin|epiderm\w*|sebum)\b"),
     ("respiratory",  r"\b(sputum|nasal|nasopharyn\w*|lung|bronch\w*|airway|throat)\b"),
     ("urogenital",   r"\b(vagin\w*|urine|urethr\w*|cervi\w*)\b"),
     ("blood",        r"\b(blood|plasma|serum)\b"),
     ("wastewater",   r"\b(waste ?water|sewage|sludge|influent|effluent|bioreactor|anaerobic digest\w*)\b"),
     ("sediment",     r"\b(sediment\w*|mud|silt)\b"),
-    ("soil",         r"\b(soil|rhizospher\w*|rhizoplane|bulk soil|topsoil|peat)\b"),
+    ("soil",         r"\b(soil(?:s|\d+)?|rhizospher\w*|rhizoplane|bulk soil|topsoil|subsoil|technosol\w*|farmland|cropland|peat)\b"),
     ("seawater",     r"\b(sea ?water|marine water|ocean\w*|marine|coastal water|estuar\w*|brine)\b"),
-    ("freshwater",   r"\b(fresh ?water|lake|river|pond|stream|groundwater|reservoir|spring water|drinking water|tap water)\b"),
+    ("freshwater",   r"\b(fresh ?water|lake|river|pond|stream|groundwater|reservoir|(?:hot |thermal )spring\w*|spring water|epilimnion|hypolimnion|drinking water|tap water)\b"),
     ("plant",        r"\b(leaf|leaves|phyllospher\w*|root|stem|seed|plant)\b"),
     ("air or dust",  r"\b(air|aerosol|dust)\b"),
     ("food",         r"\b(food|milk|cheese|ferment\w*|kimchi|meat)\b"),
@@ -61,7 +61,7 @@ HABITAT_RULES: list[tuple[str, re.Pattern]] = [(c, re.compile(p, re.I)) for c, p
 EXPECTED = {
     "human gut metagenome": {"feces", "gut content", "host tissue"},
     "mouse gut metagenome": {"feces", "gut content", "host tissue"},
-    "human oral metagenome": {"oral"},
+    "human oral metagenome": {"oral", "host tissue"},
     "soil metagenome": {"soil", "plant", "sediment"},
     "marine metagenome": {"seawater", "sediment", "water (unspecified)"},
     "freshwater metagenome": {"freshwater", "sediment", "water (unspecified)"},
@@ -134,4 +134,7 @@ def normalize_label(value: object) -> str:
     and 'feces' count as one spelling when counting distinct labels."""
     s = _ONTOLOGY_ID.sub("", str(value)).lower()
     s = re.sub(r"[\[\]()_]", " ", s)
-    return re.sub(r"\s+", " ", s).strip()
+    cleaned = re.sub(r"\s+", " ", s).strip()
+    if not cleaned:
+        return re.sub(r"[\[\]()]", "", str(value)).lower().strip()
+    return cleaned

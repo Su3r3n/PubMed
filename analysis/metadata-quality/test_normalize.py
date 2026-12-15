@@ -18,6 +18,17 @@ def test_habitat_priority_and_rules():
     assert habitat({"env_medium": "activated sludge"})[0] == "wastewater"
     assert habitat({"env_medium": "wastewater"})[0] == "wastewater"
     assert habitat({"env_medium": "rhizosphere soil"})[0] == "soil"
+    assert habitat({"isolation_source": "oropharyngeal swab"})[0] == "oral"
+    assert habitat({"isolation_source": "oropharynx"})[0] == "oral"
+    assert habitat({"isolation_source": "soft palate"})[0] == "oral"
+    assert habitat({"isolation_source": "the hard palate"})[0] == "oral"
+    assert habitat({"isolation_source": "opposite cheek"})[0] == "oral"
+    assert habitat({"isolation_source": "soil12"})[0] == "soil"
+    assert habitat({"isolation_source": "technosols"})[0] == "soil"
+    assert habitat({"isolation_source": "from farmland cultivation"})[0] == "soil"
+    assert habitat({"isolation_source": "epilimnion"})[0] == "freshwater"
+    assert habitat({"isolation_source": "hot spring"})[0] == "freshwater"
+    assert habitat({"isolation_source": "spring 2020"})[0] is None
     # env_medium is missing, falls back to isolation_source
     cat, field, _ = habitat({"env_medium": "missing", "isolation_source": "saliva"})
     assert (cat, field) == ("oral", "isolation_source")
@@ -53,3 +64,5 @@ def test_lat_lon():
 def test_label_normalisation():
     assert normalize_label("Feces [ENVO:00002003]") == normalize_label("feces")
     assert normalize_label("human_gut") == "human gut"
+    assert normalize_label("ENVO:02000140") == "envo:02000140"
+    assert normalize_label("[ENVO:000004287]") == "envo:000004287"
