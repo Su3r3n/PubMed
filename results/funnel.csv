@@ -1,7 +1,7 @@
 stage,n,share
 All samples,16000,1.0
 Environment described at all,13314,0.832125
-Environment maps to a category,11623,0.7264375
-Category agrees with organism name,11300,0.70625
+Environment maps to a category,11684,0.73025
+Category agrees with organism name,11361,0.7100625
 All three MIxS env_* fields filled,4692,0.29325
 "+ valid date, place and lat/lon",2738,0.171125

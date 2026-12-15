@@ -3,871 +3,866 @@ isolation_source,environment,70
 isolation_source,environmental,50
 env_medium,envo:00002003,49
 env_medium,organic material,39
-isolation_source,wastwater,31
 env_local_scale,envo:human-associated habitat,30
 env_medium,envo:00001998,24
 env_medium,anthropogenic environmental material,20
-env_medium,envo:00002007,19
 env_local_scale,envo:animal-associated habitat,19
+env_medium,envo:00002007,19
 env_medium,human-associated habitat,16
 isolation_source,china,15
 isolation_source,pelagic,14
 env_medium,dry riverbed,13
-env_medium,envo:06105112,12
-env_medium,envo:03000034,12
 env_broad_scale,agricultural ecosystem,12
-isolation_source,tougue-coating,12
+env_medium,envo:03000034,12
+env_medium,envo:06105112,12
 isolation_source,environmental source,10
-env_medium,mucus,8
-env_medium,envo:00005802,8
 env_local_scale,human-associated habitat,8
 isolation_source,red alder leaf in aquatic leaf pack,8
-env_medium,envo:00010483,7
-env_medium,1000060,7
+env_medium,envo:00005802,8
+env_medium,mucus,8
 isolation_source,tidal flats,7
-env_medium,envo:01000301,7
 env_broad_scale,envo:00000428,7
+env_medium,1000060,7
+env_medium,envo:01000301,7
+env_medium,envo:00010483,7
 isolation_source,control,7
-isolation_source,oralcavity,6
-isolation_source,reactor sample,6
-isolation_source,subtropical reservoirs,6
-env_medium,envo_03000033,6
-env_medium,envo:00002149,6
-env_medium,sulphate-reducing sediement,6
 env_medium,envo:00002010,6
+env_medium,envo_03000033,6
 isolation_source,beibu gulf,6
-isolation_source,mangrove samples,5
+env_medium,envo:00002149,6
+isolation_source,reactor sample,6
 env_local_scale,california current,5
+isolation_source,mangrove samples,5
 env_medium,envo:02000036,5
 isolation_source,hyporheic zone,5
-isolation_source,environmental sample,5
-env_medium,cryoconite hole,5
 env_medium,envo:2100002,5
 env_medium,uberon:0003729,5
-env_medium,envo:01000999,4
-env_medium,envo_00001999,4
-isolation_source,biofilm,4
-isolation_source,feaces,4
-env_medium,envo:00002046,4
-isolation_source,forest,4
+env_medium,cryoconite hole,5
+isolation_source,environmental sample,5
+env_medium,digestive tract,4
 isolation_source,benthic net collection,4
+env_medium,swab,4
+isolation_source,experimental propagation,4
+env_medium,envo:00002046,4
+env_medium,envo_00001999,4
+env_medium,envo:01000999,4
+isolation_source,forest,4
+isolation_source,feaces,4
 isolation_source,duodenum,4
 env_medium,acid rock drainage,4
-isolation_source,laboratory environment,4
-env_medium,digestive tract,4
 isolation_source,wasterwater samples from stps and nallahs,4
-isolation_source,experimental propagation,4
-env_medium,swab,4
-isolation_source,stools sample,4
-isolation_source,mus musculus,4
+isolation_source,biofilm,4
 env_medium,biofilm,4
 isolation_source,"saanich inlet, british columbia, canada",4
-isolation_source,treatment wetland site,3
-isolation_source,tributary,3
-isolation_source,unit 1 cornell experimental ponds,3
+isolation_source,stools sample,4
+isolation_source,laboratory environment,4
+isolation_source,mus musculus,4
 env_broad_scale,duodenum,3
-isolation_source,stormwater,3
-isolation_source,sedment,3
-isolation_source,seaweed,3
-env_broad_scale,human-associated habitat,3
-isolation_source,rivers,3
-env_medium,bodily fluid,3
-env_medium,biofilm material,3
-isolation_source,mice,3
-isolation_source,rectal swab,3
-isolation_source,rice paddy field,3
-isolation_source,plankton,3
-isolation_source,polymetallic nodule,3
-isolation_source,periphyton,3
-isolation_source,st-lawrence gulf,3
+isolation_source,tributary,3
+isolation_source,treatment wetland site,3
+env_broad_scale,anthropogenic environment,3
 isolation_source,sponge,3
-isolation_source,turtle plastron,3
-isolation_source,hospital,3
+isolation_source,seaweed,3
+isolation_source,st-lawrence gulf,3
+isolation_source,sedment,3
+isolation_source,rectal swab,3
 isolation_source,humanmicrobiotaassociatedmice,3
+isolation_source,mice,3
+isolation_source,polymetallic nodule,3
+isolation_source,plankton,3
+isolation_source,rice paddy field,3
+isolation_source,rivers,3
+isolation_source,periphyton,3
+env_broad_scale,human-associated habitat,3
+isolation_source,stormwater,3
+isolation_source,unit 1 cornell experimental ponds,3
+isolation_source,turtle plastron,3
 isolation_source,human,3
 env_medium,diaper,3
-isolation_source,hypopharyngeal,3
-env_medium,|,3
-isolation_source,chemical factory,3
-env_medium,envo:00002259,3
-env_medium,envo:00002228,3
 env_medium,coastal biome,3
+isolation_source,hypopharyngeal,3
+isolation_source,hospital,3
+env_medium,|,3
 env_medium,palatine tonsil,3
-env_medium,envo:00002179,3
+env_medium,bodily fluid,3
+isolation_source,chemical factory,3
+env_medium,biofilm material,3
+env_medium,envo:00000021,3
 env_medium,envo_00000890,3
 env_medium,envo_02000059,3
-env_medium,envo:00000021,3
 env_medium,envo:02000019,3
-env_medium,envo:01000156,3
-env_medium,envo:01000130,3
 env_medium,envo:01001029,3
 env_medium,envo:00002113,3
-env_broad_scale,anthropogenic environment,3
-isolation_source,uranium mining area,2
-isolation_source,waste water,2
-env_medium,envo:00002055,2
+env_medium,envo:00002259,3
+env_medium,envo:00002228,3
+env_medium,envo:00002179,3
+env_medium,envo:01000130,3
+env_medium,envo:01000156,3
 env_broad_scale,envo:000004287,2
-env_broad_scale,envo:01001044,2
+env_broad_scale,distal colon,2
+env_broad_scale,coastal sea phytoplankton spring bloom,2
+isolation_source,waste water,2
+isolation_source,whole daphnia microbiome,2
 isolation_source,toronto pearson international airport - terminal 3,2
-env_broad_scale,mammalia-associated habitat,2
-env_local_scale,duodenum,2
 isolation_source,tumor of homo sapiens,2
-isolation_source,the brain of mice,2
-isolation_source,substrate,2
 isolation_source,subtidal salt marsh creekbed,2
-isolation_source,swab,2
-isolation_source,soroksari-danube,2
-isolation_source,south china sea,2
-isolation_source,soy-corn-wheat field,2
+isolation_source,substrate,2
+isolation_source,the brain of mice,2
 isolation_source,soybean rhizosphere,2
-isolation_source,site nddl,2
-isolation_source,site r,2
-isolation_source,site sl,2
+isolation_source,soy-corn-wheat field,2
+isolation_source,swab,2
+isolation_source,south china sea,2
+isolation_source,soroksari-danube,2
 isolation_source,soi sample,2
-env_medium,envo:03600011,2
+isolation_source,site sl,2
+isolation_source,site r,2
+isolation_source,site nddl,2
+env_medium,envo:00002209,2
+env_medium,envo:00002160,2
+env_medium,envo:00002151,2
+env_medium,envo:00002055,2
 isolation_source,seawage tank of hospital,2
-env_local_scale,envo_02000059,2
-env_local_scale,laboratory facility,2
-env_local_scale,taxid:9606,2
-env_broad_scale,hospital,2
-isolation_source,sand filter,2
 isolation_source,sargasso sea,2
 isolation_source,riverwater,2
-isolation_source,natural,2
+isolation_source,sand filter,2
+env_broad_scale,envo:01001044,2
+env_local_scale,laboratory facility,2
+env_local_scale,envo_02000059,2
+env_local_scale,envo:park,2
+env_local_scale,duodenum,2
 isolation_source,oralwash,2
+env_medium,envo:02000140,2
+isolation_source,natural,2
 isolation_source,mouse feces,2
 isolation_source,mucosal,2
-env_medium,envo_00010483,2
-env_medium,envo_01000059,2
-env_medium,envo:02000140,2
 isolation_source,mice feces,2
 isolation_source,marine environmental,2
-env_medium,agricultural environmental material,2
-env_medium,aquifer,2
-env_local_scale,envo:park,2
 isolation_source,ly lakes bottom,2
-isolation_source,ice cores from muztagh ata,2
 isolation_source,inlet,2
-isolation_source,hexi corridor,2
-isolation_source,houxi midstream in houxi town,2
-isolation_source,human feaces,2
-isolation_source,grassland,2
-isolation_source,greenhouse experimentation,2
-isolation_source,gulf of guinea,2
-env_medium,envo:04000007,2
-env_medium,envo:00002151,2
-env_medium,envo:00002160,2
-env_medium,envo:00002209,2
-env_medium,envo:00000023,2
-env_medium,envo_00001998,2
-isolation_source,freshwater stream,2
-isolation_source,filter membrane,2
-isolation_source,faces,2
-isolation_source,edna sample,2
-isolation_source,enviromental,2
-isolation_source,environmental samples,2
-env_medium,cryoconite hole debris,2
-env_medium,16s rrna,2
+isolation_source,ice cores from muztagh ata,2
+env_medium,aquifer,2
+env_medium,agricultural environmental material,2
 env_medium,30 years,2
-isolation_source,dna extraction,2
-env_medium,http://purl.obolibrary.org/obo/,2
-env_medium,human esophageal,2
-isolation_source,downstream reaches,2
-isolation_source,creek,2
-isolation_source,cryoconite,2
+env_medium,16s rrna,2
+isolation_source,human feaces,2
+isolation_source,houxi midstream in houxi town,2
+isolation_source,hexi corridor,2
+env_medium,envo_00001998,2
+env_medium,envo:04000007,2
+env_medium,envo:03600011,2
+isolation_source,freshwater stream,2
+isolation_source,gulf of guinea,2
+isolation_source,greenhouse experimentation,2
+isolation_source,grassland,2
+isolation_source,filter membrane,2
+isolation_source,environmental samples,2
+isolation_source,enviromental,2
+isolation_source,edna sample,2
+isolation_source,faces,2
 isolation_source,"ddrought, strong wind",2
-isolation_source,colorectal,2
+env_local_scale,taxid:9606,2
+env_medium,cryoconite hole debris,2
 isolation_source,constructed wetland,2
-isolation_source,bin at station dt fdz176,2
-isolation_source,bin at station dt fdz183,2
-isolation_source,bin at station kt fdz128,2
-isolation_source,bin at station kt fdz147,2
-isolation_source,"back reef, depth 1-3 m, 1 m above substrate",2
-isolation_source,baiyangdian lakechina,2
+isolation_source,colorectal,2
+isolation_source,downstream reaches,2
+isolation_source,dna extraction,2
+env_medium,envo_01000059,2
+env_medium,envo_00010483,2
 env_medium,hydroxy apatite,2
+isolation_source,cryoconite,2
+isolation_source,creek,2
+isolation_source,bin at station dt fdz176,2
 isolation_source,bats,2
-isolation_source,agricultural land,2
-isolation_source,an environment with low temperature and low dissolved oxygen,2
+isolation_source,baiyangdian lakechina,2
 isolation_source,anqing,2
+isolation_source,bin at station kt fdz147,2
+isolation_source,bin at station kt fdz128,2
+isolation_source,bin at station dt fdz183,2
+isolation_source,agricultural land,2
 isolation_source,5,2
-isolation_source,100,2
-env_medium,tropical mangrove,2
-env_medium,uberon:0001988,2
-env_medium,||,2
-env_medium,plantation land,2
-env_medium,envo:00000486,2
+isolation_source,"back reef, depth 1-3 m, 1 m above substrate",2
+env_medium,human esophageal,2
 env_medium,envo:00000546,2
-env_medium,shime environment,2
+env_medium,envo:00000486,2
+env_medium,envo:00000023,2
+isolation_source,an environment with low temperature and low dissolved oxygen,2
+isolation_source,100,2
+env_medium,uberon:0001988,2
+env_medium,tropical mangrove,2
 env_medium,soybean/maize rotation,2
-env_broad_scale,distal colon,2
-isolation_source,whole daphnia microbiome,2
-env_broad_scale,coastal sea phytoplankton spring bloom,2
-isolation_source,upstream34,1
+env_medium,shime environment,2
+env_medium,plantation land,2
+env_medium,||,2
+env_medium,http://purl.obolibrary.org/obo/,2
+isolation_source,uranium mining area,2
+env_broad_scale,mammalia-associated habitat,2
+env_broad_scale,hospital,2
+env_broad_scale,feces 24,1
+env_broad_scale,forest,1
+env_broad_scale,freshwaster biome,1
+env_broad_scale,greenhouse,1
+env_broad_scale,human-associated,1
+env_broad_scale,jej,1
+env_broad_scale,land,1
+env_broad_scale,masson pine woodland,1
+env_broad_scale,rectal,1
+env_broad_scale,uberon:0002007,1
+env_broad_scale,uberon:0002042,1
+env_broad_scale,wetland biome,1
 env_broad_scale,animal-associated environment,1
-env_broad_scale,artificial,1
-env_broad_scale,cec,1
-isolation_source,winogradsky columns,1
-isolation_source,whole animal,1
-isolation_source,wheat straw residue,1
-isolation_source,wheat root52,1
 isolation_source,wheat panicle62,1
 isolation_source,wheat leaf38,1
 isolation_source,wheat fungi 12,1
 isolation_source,wetland sample,1
 isolation_source,weeding but not moving,1
-env_broad_scale,envo:00000450,1
-env_broad_scale,envo:00000461,1
-env_broad_scale,envo:00002066,1
-env_broad_scale,feces 24,1
-env_broad_scale,forest,1
-env_broad_scale,freshwaster biome,1
-env_broad_scale,greenhouse,1
-isolation_source,"wisconsin, united states",1
-isolation_source,wivenhoe-ethane-3rd-enrichment-rep2,1
-isolation_source,wtp,1
-isolation_source,wwtp outlet,1
-isolation_source,treated municipal sewage49,1
-isolation_source,treated with methane and nitrite,1
-isolation_source,treatment plant,1
-env_broad_scale,masson pine woodland,1
-env_broad_scale,rectal,1
-env_medium,sip,1
-env_medium,solid environmental material,1
-env_medium,strawberry plant soil,1
-env_medium,subbasses of environmental evo:000010483,1
-env_medium,temperate deciduous broadleaf forest,1
-env_medium,trim.w1 3,1
-env_medium,tris buffer,1
-env_medium,misssing,1
-env_medium,modified gifu anaerobic medium,1
-env_medium,mucus material,1
-env_medium,ncit:c143028,1
-env_medium,nodule,1
-env_medium,not collection,1
-env_medium,oct,1
-env_medium,offshore communities,1
-env_medium,organic material feature,1
-isolation_source,0.22-1.2um fraction,1
-isolation_source,0.5m,1
-isolation_source,010511,1
-isolation_source,1,1
-env_medium,pre-incubation 1,1
-env_medium,rainwater,1
-env_medium,reclaimed spoil,1
-env_medium,sand,1
-env_medium,envo:00000023envo:03605006,1
-env_medium,envo:00000029,1
-env_medium,envo:00000207,1
-env_medium,envo:00002001,1
-env_medium,envo:00002019,1
-env_medium,bulkwater,1
-env_medium,collection kit,1
-env_medium,control,1
-isolation_source,138soil,1
-isolation_source,148soil samples,1
-isolation_source,14soil sample,1
-isolation_source,15-30,1
-isolation_source,150,1
-isolation_source,1583 m,1
-isolation_source,18 m depth,1
-isolation_source,18 wastewater sludge,1
-isolation_source,18m deep boreholes,1
-env_medium,tumor,1
-env_medium,uberon:0001836,1
-env_medium,uberon_0001988,1
-env_medium,uberon_0003409,1
-env_medium,white mountains,1
-env_medium,| pco 1000004,1
-isolation_source,0-0.1m,1
-isolation_source,22,1
-isolation_source,22c female 30,1
-isolation_source,240 clara drive; abdauzaf@bellsooth.net,1
-isolation_source,274,1
-isolation_source,3,1
-isolation_source,3-3separator,1
-isolation_source,33 cm depth rna extract,1
-isolation_source,7 cm depth dna extract,1
-isolation_source,9day mp16 3,1
-isolation_source,9soil,1
-isolation_source,10-15cm lc-c4,1
-isolation_source,"10mg/l urea content group, at this time no add urea, urea concentration is similar to the control group",1
-isolation_source,110 fecal,1
-isolation_source,12,1
-isolation_source,125,1
-isolation_source,13,1
-isolation_source,after gavaging and before modeling,1
-isolation_source,agricultural field,1
-isolation_source,agroforest in brazil,1
-isolation_source,algal culture,1
-isolation_source,algiers dwtp/dwds fin sample no132,1
-isolation_source,alpine meadow30,1
-isolation_source,alpine meadow51,1
-isolation_source,anal swab,1
-isolation_source,anuchin cry 8,1
-isolation_source,appendix,1
-isolation_source,aquaculture ponds,1
-isolation_source,1month stool s1813010185,1
-isolation_source,1o,1
-isolation_source,2,1
-isolation_source,2003 reads from marine sandy sediments taken at 1.5 m depth,1
-isolation_source,216-3feces,1
-env_medium,orgnic material,1
-env_medium,pa fraction,1
-env_medium,phosphate-buffered saline7,1
-env_medium,human stool,1
-env_medium,ice,1
-env_medium,incubated soils,1
-env_medium,intesitinal biome,1
-env_medium,ireland south,1
-env_medium,lab,1
-env_medium,lagoon core,1
-env_medium,leca,1
-env_medium,lfh,1
-env_medium,litter,1
-env_medium,loosely soil1,1
-isolation_source,a32 protist 4,1
-isolation_source,ae buffer,1
-isolation_source,bin30 at station kt fdz128,1
-isolation_source,bin40 at station 3600-06,1
-isolation_source,aquifer fc139,1
-isolation_source,arctic fjords,1
-isolation_source,arid and semi-arid tailings areas,1
-isolation_source,arms samples,1
-isolation_source,asd-repeat-28-1,1
-isolation_source,b,1
-isolation_source,b1-1 2-4 minus 1 d,1
-isolation_source,b54,1
-isolation_source,bac s jx 1,1
-isolation_source,bacteria 1d cereal nt 6,1
-isolation_source,bacteria at station fdz149 from the kermadec trench,1
-isolation_source,bacteria nk3,1
-isolation_source,banana and plantain musaceae crops61,1
-env_medium,organism-associated habitat,1
-isolation_source,biological crust,1
-isolation_source,biological replicate 1,1
-isolation_source,bioreactors,1
-isolation_source,biospy,1
-isolation_source,bs,1
-isolation_source,bulk macroinvertebrate kick sample,1
-isolation_source,bulk siol,1
-isolation_source,bulk soil jena bef psb b2a21 ssb 5,1
-isolation_source,bawangling mountain24,1
-isolation_source,bellamya aeruginosa,1
-isolation_source,benthicsarg10,1
-isolation_source,bin at station dt fdz175,1
-isolation_source,bin at station kt fdz140,1
-isolation_source,bin11 at station dt fdz176,1
-isolation_source,bin2 at 6-12m in d144,1
-isolation_source,bin29 at station 3500-06,1
-isolation_source,carrolton dwtp/dwds tap sample no39,1
-isolation_source,cathode,1
-isolation_source,ccl116,1
-isolation_source,cecal contents h3,1
-isolation_source,cecel contents,1
-isolation_source,chang6,1
-isolation_source,channel,1
-isolation_source,china:shantou,1
-isolation_source,chocolate bayou,1
-isolation_source,bin52 at station kt fdz140,1
-isolation_source,bin53 at station 3500-05,1
-isolation_source,bin57 at station kt fdz147,1
-isolation_source,bin60 at station dt fdz183,1
-isolation_source,bin85 at station kt fdz147,1
-isolation_source,bin96 at station kt fdz147,1
-isolation_source,biogas reactor,1
-isolation_source,cipehr site plot 6,1
-isolation_source,cityinner28,1
-isolation_source,cj002-2,1
-isolation_source,cj030-1,1
-isolation_source,cj049-2,1
-isolation_source,cj096-1,1
-isolation_source,ck-1 microcosm,1
-isolation_source,coastal intertidal zone,1
-isolation_source,coastal region,1
-isolation_source,coastal wetland,1
-isolation_source,constructed wetlands,1
-isolation_source,bulk soilhg11d10r3,1
-isolation_source,"bulk zooplankton, 202um mesh, 50-100m",1
-isolation_source,c6 buffer,1
-isolation_source,calculus,1
-isolation_source,camel manure,1
-isolation_source,"dystric arenosols, pot experiment",1
-isolation_source,control effluent,1
-isolation_source,"core: 2d-1l, depth: 9-11cm",1
-isolation_source,"core: 5a-1l, depth: 20-22cm",1
-isolation_source,corrosion scales,1
-isolation_source,cpt induced mouse 6,1
-isolation_source,"crystal bog, wisconsin, usa",1
-isolation_source,ctr.p12.w3,1
-isolation_source,cucumber rhizosphere,1
-isolation_source,curbside drain,1
-isolation_source,d01m-mouse dysbiotic,1
-isolation_source,danube,1
-isolation_source,deep-sea hydrothermal vent,1
-isolation_source,desert,1
-isolation_source,chp b1,1
-isolation_source,chp sub21,1
-env_medium,envo_03605006,1
-env_medium,extraction kit,1
-env_medium,extraction kit reagent,1
-env_medium,feces2,1
-env_medium,fineroot,1
-env_medium,fluegas whey,1
-env_medium,forest floor sample collected but excluding litter organic layer,1
-env_medium,gcf d180,1
-env_medium,grassland ecosystem,1
-env_medium,histosol,1
-env_medium,human,1
-isolation_source,dredge spoil,1
-isolation_source,dry grassland soil,1
-isolation_source,dsi,1
-isolation_source,dss8 w8 fecal,1
-isolation_source,dx203,1
-isolation_source,digestive tract,1
-isolation_source,dk d2 07 winter secondary clarifier,1
-env_medium,culture medium,1
-env_medium,dark cyanobacterial biocrust 5,1
-env_medium,defined saltwater growth medium,1
-env_medium,delivery day,1
-env_medium,diatoms,1
-env_medium,dna/rna shield,1
-env_medium,duodenal content,1
-env_medium,117,1
-env_medium,96,1
-isolation_source,"dna isolation, enviromental dna",1
-isolation_source,dna small from 2005 at st115 at 22m,1
-env_medium,lumen content,1
-env_medium,maize endophytic compartment,1
-env_medium,maxo:0000351,1
-isolation_source,feces vancomycin mouse 19,1
-isolation_source,feces14,1
-isolation_source,feces16,1
-isolation_source,feces67,1
-isolation_source,earthworm midden,1
-isolation_source,east china sea,1
-isolation_source,eight year-3,1
-isolation_source,enrichment culture,1
-isolation_source,enteric microorganism,1
-isolation_source,envo:02000059,1
-isolation_source,envrionment,1
-isolation_source,esophageal mucus,1
-isolation_source,eutrophic coastal area,1
-isolation_source,desert23,1
-isolation_source,diabetic mice,1
-isolation_source,dietary supplement,1
-isolation_source,fileter,1
-isolation_source,floc,1
-isolation_source,fm1,1
-isolation_source,forest floor siol,1
-isolation_source,forest-grassland ecotone china,1
-isolation_source,forestland 3500 a.s.l,1
-isolation_source,fos180216-6 2,1
-isolation_source,eutrophic water35,1
-isolation_source,exp tend cn 50ww,1
-isolation_source,experimental microcosm fluvisol,1
-isolation_source,experimental sample,1
-isolation_source,experimental station,1
-isolation_source,f-dna-0.75h-1,1
-isolation_source,fece,1
-isolation_source,feces 1356,1
-isolation_source,feces 3073w15,1
-isolation_source,fvrp,1
-isolation_source,g4,1
-isolation_source,gastric,1
-isolation_source,gastric antrum,1
-isolation_source,gastric fluid,1
-isolation_source,gastric juice,1
-isolation_source,gastric mucus,1
-isolation_source,gdm,1
-isolation_source,genomic,1
-isolation_source,field,1
-isolation_source,field replicate 1a,1
-isolation_source,field replicate 1c,1
-isolation_source,field replicate 2c,1
-isolation_source,field replicate 3a,1
-isolation_source,field replicate 3c,1
-isolation_source,field replicate 7c,1
-env_medium,envo:00002483,1
-env_medium,envo:00002697,1
-env_medium,envo:00004683,1
-env_medium,envo:00005740,1
-env_medium,earthworm cast,1
-env_medium,environmental material,1
-env_medium,envo: 00001998,1
-isolation_source,gum swab,1
-isolation_source,gut 380,1
-isolation_source,gut 798,1
-isolation_source,fredericton soil,1
-isolation_source,"fremont, california, united states",1
-isolation_source,freshwater river,1
-isolation_source,freshwater stream shincheon,1
-isolation_source,fungi 1m grassland t 6,1
-isolation_source,futianmangroves,1
-isolation_source,human fece,1
-isolation_source,human oral,1
-isolation_source,hydrothermal spring,1
-isolation_source,gi and contents,1
-isolation_source,gill mucus,1
-isolation_source,glacial ice,1
-isolation_source,glacial till from the non-vegetated site about 2 year post deglaciation,1
-isolation_source,glycine max,1
-isolation_source,gravelly sand7,1
-isolation_source,gravesoil,1
-isolation_source,greensprucesoilrep3 mid2018,1
-isolation_source,gt024: non-rai,1
-isolation_source,gum,1
-env_medium,human gut,1
-env_medium,human oral,1
-env_medium,envo_00000519,1
-isolation_source,ileocecal junction,1
-isolation_source,ileum54,1
-isolation_source,impervious pavement,1
-isolation_source,in-growth mesh bag,1
-isolation_source,individual c. finmarchicus copepods,1
-isolation_source,individual particle from gel 0%6,1
-isolation_source,inner3,1
-isolation_source,interceptor,1
-isolation_source,intertidal zone,1
-isolation_source,gut sample:m20 group:morels doses 20:biological replicate 6,1
-isolation_source,gwp.w33,1
-isolation_source,h13m-mouse healthy,1
-isolation_source,hiv care clinic,1
-isolation_source,homo sapiens,1
-isolation_source,honouliuli anoxic tank biofilm,1
-isolation_source,hp sub13,1
-isolation_source,jar bacterioplankton,1
-isolation_source,js14-nm1,1
-isolation_source,kocebu seamount,1
-isolation_source,lab,1
-isolation_source,lake l4,1
-isolation_source,lakes of tibetan plateau,1
-isolation_source,lakesediment of bgh,1
-isolation_source,large macro-aggregates,1
-isolation_source,leaf racomitrium canescens,1
-isolation_source,limnetic deep,1
-isolation_source,litter,1
-isolation_source,littoral,1
-isolation_source,littoral tide pools,1
-isolation_source,hydroxyapatite disc,1
-isolation_source,hyporheic porewater,1
-isolation_source,ikogosi warm spring,1
-isolation_source,low-flow condition,1
-isolation_source,lower prior-a,1
-isolation_source,lower prior-b,1
-isolation_source,lu benthic 1,1
-isolation_source,luminal contents,1
-isolation_source,lymph node of homo sapiens,1
-isolation_source,ma npkm soil 4,1
-isolation_source,macroaggregate with npk3,1
-isolation_source,macroinvertebrate sorted sample,1
-isolation_source,macrophyte3-rep1,1
-isolation_source,mainland,1
-isolation_source,mainstream,1
-isolation_source,mangrove,1
-isolation_source,mangrove d9ocon,1
-isolation_source,isolate-group5,1
-isolation_source,jan mayen vent field - the sphinx - b,1
-env_medium,blank,1
-env_medium,bokashi raw replicate 1,1
-env_local_scale,envo:01000028,1
-env_local_scale,envo:01001406,1
-isolation_source,mb01 set7 37,1
-isolation_source,mb01506 1 r1 001,1
-isolation_source,mb02129 1 r1 001,1
-isolation_source,mb04393 1,1
-isolation_source,mb06860 1,1
-isolation_source,mb08683 2 r2 001,1
-isolation_source,mb10495 4,1
-isolation_source,mb11493 1,1
-isolation_source,mb14208 1 r1 001,1
-isolation_source,mb17095 1 r2 001,1
-isolation_source,md020046,1
-isolation_source,littorella bulk sediment,1
-isolation_source,mesocosm experiments,1
-isolation_source,metagenome,1
-isolation_source,mice124,1
-isolation_source,mice15,1
-isolation_source,mice78,1
-isolation_source,microalgal culture supernatant,1
-isolation_source,microbes were collected at 0-6m in d119,1
-isolation_source,microcosm,1
-isolation_source,microplastics from the environment in north west,1
-isolation_source,mid incubation 5 treatment group,1
-isolation_source,marine 740 13c 1,1
-isolation_source,marsh,1
-isolation_source,marshunt2madi,1
-env_medium,animal waste,1
-env_medium,antibiotics experiments,1
-env_medium,biological product,1
-isolation_source,mli aspirate,1
-isolation_source,mli aspirates,1
-isolation_source,model group1,1
-isolation_source,model particle bottle incubations,1
-isolation_source,mollisol118,1
-isolation_source,mollisol121,1
-isolation_source,mollisol212,1
-isolation_source,mollisol402,1
-isolation_source,mollisol43,1
-isolation_source,mollisol61,1
-isolation_source,mollisol83,1
-isolation_source,monong water,1
-isolation_source,md210440,1
-isolation_source,mdg202000380 rectal swab,1
-isolation_source,meconium,1
-isolation_source,mediterranean sea,1
-env_medium,envo_00002209,1
-env_medium,envo_00005742,1
-env_medium,envo_00005744,1
-env_medium,envo_00005777,1
-env_medium,envo:01001048,1
-env_medium,envo:01001192,1
-env_medium,envo:01001376,1
-env_medium,envo:01001405,1
-env_medium,envo:03000137,1
-env_medium,envo:03000155,1
-env_medium,envo:03000159,1
-isolation_source,nanchang,1
-isolation_source,middle adriatic sea,1
-isolation_source,"mill creek, cincinnati oh",1
-isolation_source,minera,1
-isolation_source,mining environment,1
-isolation_source,olivine mineral incubated in c-horizon replicate 2,1
-isolation_source,open 15-40% broadleaved deciduous forest >5m,1
-isolation_source,"monterey bay, california",1
-isolation_source,mouse,1
-isolation_source,mouse feces 05,1
-isolation_source,mouse feces sample5,1
-isolation_source,mouse feces14,1
-isolation_source,mouse number 1,1
-isolation_source,msi,1
-isolation_source,mucosal sample,1
-isolation_source,murine cecum sort pos 2,1
-isolation_source,n microcosm 50,1
-isolation_source,na156,1
-isolation_source,namibian edna 80,1
-env_medium,envo_00002034,1
-env_medium,envo_00002043,1
-isolation_source,pelagic public,1
-isolation_source,peri-rectal swab,1
-isolation_source,periodontal pocket,1
-isolation_source,periodontal pockets pd6-9mm 10,1
-isolation_source,periodontal region,1
-isolation_source,natural attenuation microcosm day18,1
-isolation_source,near dam,1
-isolation_source,neonatal meconium,1
-isolation_source,nmfa c1,1
-isolation_source,normal control mouse 6,1
-isolation_source,north pacific subtropical gyre,1
-isolation_source,not appliable,1
-isolation_source,not application,1
-isolation_source,not appropriate,1
-isolation_source,not collect23,1
-isolation_source,npk+ocm2,1
-isolation_source,pm200 6 feces,1
-isolation_source,polyp,1
-isolation_source,pro2,1
-isolation_source,puerto rico salinas,1
-isolation_source,pyd1-2-its,1
-isolation_source,qinghai-tibet research of grassland,1
-isolation_source,qn lakes bottom,1
-isolation_source,organic fertilizer,1
-isolation_source,ottawa soil,1
-isolation_source,oww22,1
-isolation_source,oww3 6,1
-isolation_source,oww6,1
-isolation_source,p12f,1
-isolation_source,paddy bulk soil29,1
-isolation_source,pe-3 microcosm,1
-isolation_source,pecd-2 microcosm,1
-isolation_source,rain13,1
-isolation_source,rare earth mining areas gxm a 3,1
-isolation_source,reactor,1
-isolation_source,reactor sample 15,1
-isolation_source,reactor sample 56,1
-isolation_source,reactor sample3,1
-isolation_source,reactor samples,1
-isolation_source,reactor sediemnt sample 4,1
-isolation_source,reactor sediemnt sample 6,1
-isolation_source,phaeozem,1
-isolation_source,phytoplankton18,1
-isolation_source,pig farm,1
-isolation_source,pitcher fluid,1
-isolation_source,pla wasterwater10,1
-isolation_source,plate sample,1
-isolation_source,plateau,1
-isolation_source,rice-crayfish coculture system,1
-isolation_source,riverwater june t7 1 10 r1,1
-isolation_source,rnalater blank,1
-isolation_source,roadside slope,1
-isolation_source,rock biofilm 1,1
-isolation_source,s xylem n20 b,1
-isolation_source,s101,1
-isolation_source,s156,1
-isolation_source,s168,1
-isolation_source,s223,1
-isolation_source,s225,1
-isolation_source,s30,1
-isolation_source,s45,1
-isolation_source,quantuck bay - +n a - 6/21/2016 - rrna reduced,1
-isolation_source,qy lake,1
-isolation_source,r3 reactor,1
-env_local_scale,woodland area,1
-env_medium,- grassland soil,1
-env_medium,"0,3%aph 5",1
-env_broad_scale,human-associated,1
-env_broad_scale,jej,1
-env_broad_scale,land,1
-isolation_source,sample252,1
-isolation_source,sample282,1
-isolation_source,sample349,1
-isolation_source,sample350,1
-isolation_source,sample421,1
-isolation_source,san francisco bay,1
-isolation_source,sand,1
-isolation_source,sargassum31,1
-isolation_source,sbd1-2-its,1
-isolation_source,rice paddy soils,1
-isolation_source,seedling roots,1
-isolation_source,sentinel monitoring points,1
-isolation_source,seston,1
-isolation_source,setiment sample,1
-isolation_source,sewage0-1,1
-isolation_source,sf1,1
-isolation_source,shell rock,1
-isolation_source,ship 6,1
-isolation_source,silty clay loam root soil 5,1
-isolation_source,sample no9 bloc1 soil arcola,1
-isolation_source,sample site 2,1
-isolation_source,sample046,1
-isolation_source,sample15,1
-env_local_scale,not colleted,1
-env_local_scale,oral swab,1
-env_local_scale,pot,1
-env_medium,envo:00005769,1
-env_medium,envo:00005784,1
-env_medium,envo:00005795,1
-env_medium,envo:0010487,1
-env_medium,envo:01000210,1
-env_medium,envo:01000219,1
-env_medium,envo:01000306,1
-env_medium,envo:01000407,1
-env_medium,envo:00002034,1
-env_medium,envo:00002043,1
-isolation_source,soil 45,1
-isolation_source,soil 453,1
-isolation_source,scope,1
-isolation_source,sea ice,1
-isolation_source,seafloor,1
-isolation_source,seamud,1
-isolation_source,south yarra main - south melbourne,1
-isolation_source,sink,1
-isolation_source,site ar,1
-isolation_source,site cb,1
-isolation_source,slaughter,1
-isolation_source,smallgranules,1
-isolation_source,soil 13,1
-isolation_source,soil 15 0 1,1
-isolation_source,soil 162,1
-isolation_source,soil 18,1
-isolation_source,soil 238,1
-env_medium,envo:03000237,1
-env_medium,envo:03000293,1
-env_medium,envo:03000302,1
-env_medium,envo:03000347,1
-env_medium,envo:00005749,1
-isolation_source,stool kr 1175,1
-isolation_source,stool46,1
-isolation_source,storm water 30,1
-isolation_source,stream water,1
-isolation_source,stunted seedling,1
-isolation_source,soil dna,1
-isolation_source,soil sample,1
-isolation_source,soila39b,1
-isolation_source,soilc9f,1
-isolation_source,soilsample,1
-isolation_source,sort3awelld13,1
-isolation_source,south china sea 1000n 254,1
-isolation_source,south china sea 1000n 372,1
-isolation_source,south china sea 1000n 393,1
-isolation_source,south indian ocean20,1
-isolation_source,south sea,1
-isolation_source,suburban unmanaged land,1
-isolation_source,sulfate reduction enrichment culture,1
-isolation_source,sulphate reducing microcosm,1
-isolation_source,surface sample,1
-isolation_source,surface waters,1
-isolation_source,sy day85 oxic b,1
-isolation_source,"synechocystis spp., pcc 6803 with discovery bay inner source innoculum; bi-weekly passaging; biological replicate b; tube 173; pre-cryo endpoint",1
-isolation_source,"synechocystis spp., pcc 6803 with strawberry creek south source innoculum; weekly passaging; biological replicate c; tube 9; pre-cryo endpoint",1
-isolation_source,t2 reactor,1
-isolation_source,specific pathogen free spf mice,1
-isolation_source,steele creek branch - tullamarine,1
-isolation_source,sterile animal operating room,1
-isolation_source,stomach sample 5220014,1
-isolation_source,stool 49,1
-isolation_source,stool kd232,1
-isolation_source,stool kd567,1
-isolation_source,taiwan strait,1
-isolation_source,tea garden,1
-isolation_source,tertiary partial denitrification-anammox biofilter 1,1
-isolation_source,texas usa,1
-isolation_source,the abandoned mining area,1
-isolation_source,the surface of filling particles in fixed-bed biofilter,1
-isolation_source,tisuue,1
-isolation_source,tmwrf35,1
-isolation_source,tmwrf57,1
-isolation_source,topsoil15,1
-isolation_source,topsoil37,1
-isolation_source,topsoil4,1
-isolation_source,toronto pearson international airport - terminal 1,1
-isolation_source,subalpine,1
-isolation_source,"subalpine grassland, elevational gradient 3300",1
-isolation_source,subtropical monsoon climate,1
-env_broad_scale,uberon:0002007,1
-env_broad_scale,uberon:0002042,1
-env_broad_scale,wetland biome,1
-env_local_scale,animal cage,1
-env_local_scale,antrum and corpus,1
-env_local_scale,diet,1
-isolation_source,wastewater w30,1
-isolation_source,water50,1
-isolation_source,watercolumn,1
-isolation_source,tumor,1
-isolation_source,tz-d-03,1
-isolation_source,unassigned sequencing reads,1
-isolation_source,uncultured archaeon,1
-isolation_source,undisturbed sample,1
-isolation_source,upstream,1
-isolation_source,t2090,1
 isolation_source,watershed,1
-isolation_source,v. coralliilyticus re22 culture,1
-isolation_source,vegetated sediment 3 3,1
-isolation_source,vineyard,1
-isolation_source,"vivo6-fec-16s-jun13 m37, 16s sequencing",1
-isolation_source,"vivo6-fec-16s-jun16 m42, 16s sequencing",1
-isolation_source,"vivo7 fec vlp jun21 m20, virome sequencing",1
-isolation_source,w-pbc,1
-isolation_source,w10ncb1,1
-isolation_source,w2 42 landfill,1
-isolation_source,wa.jul8,1
-isolation_source,waist microlayer,1
-isolation_source,ward,1
-isolation_source,waste activated sludge1,1
-env_broad_scale,animal house,1
-env_broad_scale,envo:00000429,1
+isolation_source,watercolumn,1
+isolation_source,water50,1
+isolation_source,wastewater w30,1
 isolation_source,zzy lakes surface,1
-env_broad_scale,env:00000428,1
-env_broad_scale,envo: 00000022,1
+env_medium,envo:00002001,1
+isolation_source,toronto pearson international airport - terminal 1,1
+isolation_source,topsoil4,1
+isolation_source,waste activated sludge1,1
+isolation_source,ward,1
+isolation_source,waist microlayer,1
+isolation_source,0-0.1m,1
+env_medium,organic material feature,1
+env_medium,offshore communities,1
+env_medium,oct,1
+env_medium,not collection,1
+env_medium,nodule,1
+env_medium,ncit:c143028,1
+env_medium,mucus material,1
+env_medium,modified gifu anaerobic medium,1
+env_medium,misssing,1
+env_medium,maxo:0000351,1
+env_medium,maize endophytic compartment,1
+env_medium,lumen content,1
+env_medium,loosely soil1,1
+env_medium,litter,1
+env_medium,subbasses of environmental evo:000010483,1
+isolation_source,150,1
+isolation_source,15-30,1
+isolation_source,14soil sample,1
+isolation_source,148soil samples,1
+isolation_source,138soil,1
+env_medium,strawberry plant soil,1
+env_medium,solid environmental material,1
+env_medium,sip,1
+env_medium,sand,1
+env_medium,reclaimed spoil,1
+env_medium,rainwater,1
+env_medium,pre-incubation 1,1
+env_medium,phosphate-buffered saline7,1
+env_medium,pa fraction,1
+env_medium,orgnic material,1
+env_medium,organism-associated habitat,1
+isolation_source,0.5m,1
+isolation_source,0.22-1.2um fraction,1
+isolation_source,33 cm depth rna extract,1
+isolation_source,3-3separator,1
+isolation_source,3,1
+isolation_source,274,1
+isolation_source,240 clara drive; abdauzaf@bellsooth.net,1
+env_medium,| pco 1000004,1
+env_medium,white mountains,1
+env_medium,uberon_0003409,1
+env_medium,uberon_0001988,1
+env_medium,uberon:0001836,1
+env_medium,tumor,1
+env_medium,tris buffer,1
+env_medium,trim.w1 3,1
+env_medium,temperate deciduous broadleaf forest,1
+isolation_source,18m deep boreholes,1
+isolation_source,18 wastewater sludge,1
+isolation_source,18 m depth,1
+isolation_source,1583 m,1
+isolation_source,anal swab,1
+isolation_source,alpine meadow51,1
+isolation_source,alpine meadow30,1
+isolation_source,algiers dwtp/dwds fin sample no132,1
+isolation_source,13,1
+isolation_source,125,1
+isolation_source,12,1
+isolation_source,110 fecal,1
+isolation_source,"10mg/l urea content group, at this time no add urea, urea concentration is similar to the control group",1
+isolation_source,10-15cm lc-c4,1
+isolation_source,1,1
+isolation_source,010511,1
+env_medium,human,1
+env_medium,envo:00000207,1
+env_medium,envo:00000029,1
+env_medium,envo:00000023envo:03605006,1
+env_medium,envo: 00001998,1
+env_medium,environmental material,1
+env_medium,earthworm cast,1
+env_medium,duodenal content,1
+env_medium,dna/rna shield,1
+isolation_source,22c female 30,1
+isolation_source,22,1
+isolation_source,216-3feces,1
+isolation_source,2003 reads from marine sandy sediments taken at 1.5 m depth,1
+isolation_source,2,1
+isolation_source,1o,1
+isolation_source,1month stool s1813010185,1
+isolation_source,algal culture,1
+isolation_source,agroforest in brazil,1
+isolation_source,agricultural field,1
+isolation_source,after gavaging and before modeling,1
+isolation_source,ae buffer,1
+isolation_source,a32 protist 4,1
+isolation_source,9soil,1
+isolation_source,9day mp16 3,1
+isolation_source,7 cm depth dna extract,1
+isolation_source,bacteria at station fdz149 from the kermadec trench,1
+isolation_source,bacteria 1d cereal nt 6,1
+isolation_source,bac s jx 1,1
+isolation_source,b54,1
+env_medium,human stool,1
+env_medium,human oral,1
+env_medium,human gut,1
+isolation_source,biological crust,1
+isolation_source,biogas reactor,1
+isolation_source,bin96 at station kt fdz147,1
+isolation_source,bin85 at station kt fdz147,1
+isolation_source,b1-1 2-4 minus 1 d,1
+isolation_source,b,1
+isolation_source,asd-repeat-28-1,1
+isolation_source,arms samples,1
+isolation_source,arid and semi-arid tailings areas,1
+isolation_source,arctic fjords,1
+isolation_source,aquifer fc139,1
+isolation_source,aquaculture ponds,1
+isolation_source,appendix,1
+isolation_source,anuchin cry 8,1
+isolation_source,bin11 at station dt fdz176,1
+isolation_source,bin at station kt fdz140,1
+isolation_source,chang6,1
+isolation_source,cecel contents,1
+isolation_source,cecal contents h3,1
+isolation_source,ccl116,1
+isolation_source,cathode,1
+isolation_source,carrolton dwtp/dwds tap sample no39,1
+isolation_source,camel manure,1
+isolation_source,bin at station dt fdz175,1
+isolation_source,benthicsarg10,1
+isolation_source,bellamya aeruginosa,1
+isolation_source,bawangling mountain24,1
+isolation_source,banana and plantain musaceae crops61,1
+isolation_source,bacteria nk3,1
+isolation_source,biospy,1
+isolation_source,bioreactors,1
+isolation_source,biological replicate 1,1
+isolation_source,coastal region,1
+isolation_source,coastal intertidal zone,1
+isolation_source,ck-1 microcosm,1
+isolation_source,cj096-1,1
+isolation_source,cj049-2,1
+isolation_source,cj030-1,1
+isolation_source,cj002-2,1
+isolation_source,bin60 at station dt fdz183,1
+isolation_source,bin57 at station kt fdz147,1
+isolation_source,bin53 at station 3500-05,1
+isolation_source,bin52 at station kt fdz140,1
+isolation_source,bin40 at station 3600-06,1
+isolation_source,bin30 at station kt fdz128,1
+isolation_source,bin29 at station 3500-06,1
+isolation_source,bin2 at 6-12m in d144,1
+isolation_source,channel,1
+isolation_source,curbside drain,1
+isolation_source,cucumber rhizosphere,1
+isolation_source,ctr.p12.w3,1
+isolation_source,"crystal bog, wisconsin, usa",1
+isolation_source,cpt induced mouse 6,1
+isolation_source,corrosion scales,1
+isolation_source,"core: 5a-1l, depth: 20-22cm",1
+isolation_source,calculus,1
+isolation_source,c6 buffer,1
+isolation_source,"bulk zooplankton, 202um mesh, 50-100m",1
+isolation_source,bulk soilhg11d10r3,1
+isolation_source,bulk soil jena bef psb b2a21 ssb 5,1
+isolation_source,bulk siol,1
+isolation_source,bulk macroinvertebrate kick sample,1
+isolation_source,bs,1
+isolation_source,coastal wetland,1
+env_medium,envo_00005744,1
+env_medium,lfh,1
+env_medium,leca,1
+env_medium,lagoon core,1
+env_medium,lab,1
+env_medium,ireland south,1
+env_medium,intesitinal biome,1
+env_medium,incubated soils,1
+env_medium,ice,1
+isolation_source,cityinner28,1
+isolation_source,cipehr site plot 6,1
+isolation_source,chp sub21,1
+isolation_source,chp b1,1
+isolation_source,chocolate bayou,1
+isolation_source,china:shantou,1
+isolation_source,d01m-mouse dysbiotic,1
+isolation_source,"core: 2d-1l, depth: 9-11cm",1
+isolation_source,control effluent,1
+isolation_source,constructed wetlands,1
+isolation_source,dsi,1
+isolation_source,dry grassland soil,1
+isolation_source,dredge spoil,1
+isolation_source,dna small from 2005 at st115 at 22m,1
+isolation_source,"dna isolation, enviromental dna",1
+isolation_source,dk d2 07 winter secondary clarifier,1
+isolation_source,digestive tract,1
+isolation_source,dietary supplement,1
+isolation_source,diabetic mice,1
+env_medium,extraction kit reagent,1
+env_medium,extraction kit,1
+env_medium,envo_03605006,1
+env_medium,envo_00005777,1
+isolation_source,feces 3073w15,1
+isolation_source,feces 1356,1
+isolation_source,fece,1
+isolation_source,desert23,1
+isolation_source,desert,1
+isolation_source,deep-sea hydrothermal vent,1
+env_medium,delivery day,1
+env_medium,defined saltwater growth medium,1
+env_medium,dark cyanobacterial biocrust 5,1
+env_medium,culture medium,1
+env_medium,control,1
+env_medium,collection kit,1
+env_medium,bulkwater,1
+env_medium,bokashi raw replicate 1,1
+env_medium,blank,1
+env_medium,biological product,1
+isolation_source,envrionment,1
+isolation_source,envo:02000059,1
+isolation_source,fm1,1
+isolation_source,floc,1
+isolation_source,fileter,1
+isolation_source,field replicate 7c,1
+isolation_source,field replicate 3c,1
+isolation_source,danube,1
+isolation_source,enteric microorganism,1
+isolation_source,enrichment culture,1
+isolation_source,eight year-3,1
+isolation_source,east china sea,1
+isolation_source,earthworm midden,1
+isolation_source,"dystric arenosols, pot experiment",1
+isolation_source,dx203,1
+isolation_source,dss8 w8 fecal,1
+isolation_source,feces vancomycin mouse 19,1
+isolation_source,gastric fluid,1
+isolation_source,gastric antrum,1
+isolation_source,gastric,1
+isolation_source,g4,1
+isolation_source,fvrp,1
+isolation_source,futianmangroves,1
+isolation_source,fungi 1m grassland t 6,1
+isolation_source,f-dna-0.75h-1,1
+isolation_source,experimental station,1
+isolation_source,experimental sample,1
+isolation_source,experimental microcosm fluvisol,1
+isolation_source,exp tend cn 50ww,1
+isolation_source,eutrophic water35,1
+isolation_source,eutrophic coastal area,1
+isolation_source,esophageal mucus,1
+isolation_source,fos180216-6 2,1
+isolation_source,forestland 3500 a.s.l,1
+isolation_source,forest-grassland ecotone china,1
+isolation_source,forest floor siol,1
+isolation_source,gt024: non-rai,1
+isolation_source,greensprucesoilrep3 mid2018,1
+isolation_source,gravesoil,1
+isolation_source,gravelly sand7,1
+isolation_source,field replicate 3a,1
+isolation_source,field replicate 2c,1
+isolation_source,field replicate 1c,1
+isolation_source,field replicate 1a,1
+isolation_source,field,1
+isolation_source,feces67,1
+isolation_source,feces16,1
+isolation_source,feces14,1
+env_medium,envo_00000519,1
+env_medium,envo:03000347,1
+env_medium,envo:03000302,1
+env_medium,envo:03000293,1
+env_medium,envo:03000237,1
+env_medium,histosol,1
+env_medium,grassland ecosystem,1
+env_medium,gcf d180,1
+env_medium,forest floor sample collected but excluding litter organic layer,1
+env_medium,fluegas whey,1
+env_medium,fineroot,1
+env_medium,feces2,1
+isolation_source,freshwater stream shincheon,1
+isolation_source,freshwater river,1
+isolation_source,"fremont, california, united states",1
+isolation_source,fredericton soil,1
+env_medium,117,1
+env_medium,"0,3%aph 5",1
+isolation_source,glycine max,1
+isolation_source,glacial till from the non-vegetated site about 2 year post deglaciation,1
+isolation_source,glacial ice,1
+isolation_source,gill mucus,1
+isolation_source,gi and contents,1
+isolation_source,genomic,1
+isolation_source,gdm,1
+isolation_source,gastric mucus,1
+isolation_source,gastric juice,1
+isolation_source,hp sub13,1
+isolation_source,honouliuli anoxic tank biofilm,1
+isolation_source,homo sapiens,1
+isolation_source,hiv care clinic,1
+env_medium,envo_00002034,1
+isolation_source,ikogosi warm spring,1
+isolation_source,hyporheic porewater,1
+isolation_source,hydroxyapatite disc,1
+isolation_source,hydrothermal spring,1
+isolation_source,human oral,1
+isolation_source,human fece,1
+isolation_source,h13m-mouse healthy,1
+isolation_source,gwp.w33,1
+isolation_source,gut sample:m20 group:morels doses 20:biological replicate 6,1
+isolation_source,gut 798,1
+isolation_source,gut 380,1
+isolation_source,gum swab,1
+env_local_scale,animal cage,1
+env_medium,antibiotics experiments,1
+env_medium,animal waste,1
+env_medium,96,1
+isolation_source,jar bacterioplankton,1
+isolation_source,jan mayen vent field - the sphinx - b,1
+isolation_source,isolate-group5,1
+isolation_source,intertidal zone,1
+isolation_source,interceptor,1
+isolation_source,inner3,1
+isolation_source,macrophyte3-rep1,1
+env_medium,- grassland soil,1
+env_local_scale,woodland area,1
+isolation_source,gum,1
+isolation_source,individual particle from gel 0%6,1
+isolation_source,individual c. finmarchicus copepods,1
+isolation_source,in-growth mesh bag,1
+isolation_source,impervious pavement,1
+isolation_source,ileum54,1
+isolation_source,ileocecal junction,1
+isolation_source,lower prior-a,1
+isolation_source,low-flow condition,1
+isolation_source,littorella bulk sediment,1
+isolation_source,littoral tide pools,1
+isolation_source,littoral,1
+isolation_source,litter,1
+isolation_source,limnetic deep,1
+isolation_source,mb10495 4,1
+isolation_source,leaf racomitrium canescens,1
+isolation_source,large macro-aggregates,1
+isolation_source,lakesediment of bgh,1
+isolation_source,lakes of tibetan plateau,1
+isolation_source,lake l4,1
+isolation_source,lab,1
+isolation_source,kocebu seamount,1
+isolation_source,js14-nm1,1
+isolation_source,marshunt2madi,1
+isolation_source,marsh,1
+isolation_source,marine 740 13c 1,1
+isolation_source,mangrove d9ocon,1
+isolation_source,mangrove,1
+isolation_source,mainstream,1
+isolation_source,mainland,1
+isolation_source,microalgal culture supernatant,1
+isolation_source,mice78,1
+isolation_source,macroinvertebrate sorted sample,1
+isolation_source,macroaggregate with npk3,1
+isolation_source,ma npkm soil 4,1
+isolation_source,lymph node of homo sapiens,1
+isolation_source,luminal contents,1
+isolation_source,lu benthic 1,1
+isolation_source,lower prior-b,1
+isolation_source,meconium,1
+isolation_source,mdg202000380 rectal swab,1
+isolation_source,md210440,1
+isolation_source,md020046,1
+isolation_source,mb17095 1 r2 001,1
+isolation_source,mb14208 1 r1 001,1
+isolation_source,mb11493 1,1
+isolation_source,mollisol402,1
+isolation_source,mollisol212,1
+isolation_source,mollisol121,1
+isolation_source,mb08683 2 r2 001,1
+isolation_source,mb06860 1,1
+isolation_source,mb04393 1,1
+isolation_source,mb02129 1 r1 001,1
+isolation_source,mb01506 1 r1 001,1
+isolation_source,mb01 set7 37,1
+isolation_source,mli aspirate,1
+isolation_source,mining environment,1
+isolation_source,minera,1
+isolation_source,"mill creek, cincinnati oh",1
+isolation_source,middle adriatic sea,1
+isolation_source,mid incubation 5 treatment group,1
+isolation_source,microplastics from the environment in north west,1
+isolation_source,microcosm,1
+isolation_source,microbes were collected at 0-6m in d119,1
+isolation_source,murine cecum sort pos 2,1
+isolation_source,mucosal sample,1
+isolation_source,mice15,1
+isolation_source,mice124,1
+isolation_source,metagenome,1
+isolation_source,mesocosm experiments,1
+isolation_source,mediterranean sea,1
+isolation_source,mouse feces sample5,1
+isolation_source,mouse feces 05,1
+isolation_source,mouse,1
+isolation_source,"monterey bay, california",1
+isolation_source,monong water,1
+isolation_source,mollisol83,1
+isolation_source,mollisol61,1
+isolation_source,mollisol43,1
+isolation_source,npk+ocm2,1
+isolation_source,not collect23,1
+isolation_source,not appropriate,1
+isolation_source,not application,1
+isolation_source,mollisol118,1
+isolation_source,model particle bottle incubations,1
+isolation_source,model group1,1
+isolation_source,mli aspirates,1
+isolation_source,normal control mouse 6,1
+isolation_source,nmfa c1,1
+isolation_source,neonatal meconium,1
+isolation_source,near dam,1
+isolation_source,natural attenuation microcosm day18,1
+isolation_source,nanchang,1
+isolation_source,namibian edna 80,1
+isolation_source,na156,1
+isolation_source,n microcosm 50,1
+isolation_source,periodontal pocket,1
+isolation_source,peri-rectal swab,1
+isolation_source,pelagic public,1
+isolation_source,pecd-2 microcosm,1
+isolation_source,msi,1
+isolation_source,mouse number 1,1
+isolation_source,mouse feces14,1
+env_medium,envo:00002034,1
+env_medium,envo:00002019,1
+env_medium,envo:03000159,1
+env_medium,envo:03000155,1
+env_medium,envo:03000137,1
+env_medium,envo:01001405,1
+env_medium,envo:01001376,1
+env_medium,envo:01001192,1
+env_medium,envo:01001048,1
+env_medium,envo:01000407,1
+env_medium,envo:01000306,1
+env_medium,envo_00005742,1
+env_medium,envo_00002209,1
+env_medium,envo_00002043,1
+isolation_source,not appliable,1
+isolation_source,north pacific subtropical gyre,1
+isolation_source,pe-3 microcosm,1
+isolation_source,paddy bulk soil29,1
+isolation_source,p12f,1
+isolation_source,oww6,1
+isolation_source,oww3 6,1
+isolation_source,oww22,1
+isolation_source,ottawa soil,1
+isolation_source,organic fertilizer,1
+isolation_source,open 15-40% broadleaved deciduous forest >5m,1
+isolation_source,olivine mineral incubated in c-horizon replicate 2,1
+isolation_source,puerto rico salinas,1
+isolation_source,pro2,1
+isolation_source,polyp,1
+isolation_source,pm200 6 feces,1
+isolation_source,plateau,1
+env_medium,envo:00002043,1
+isolation_source,plate sample,1
+isolation_source,pla wasterwater10,1
+isolation_source,pitcher fluid,1
+isolation_source,pig farm,1
+isolation_source,phytoplankton18,1
+isolation_source,phaeozem,1
+isolation_source,periodontal region,1
+isolation_source,periodontal pockets pd6-9mm 10,1
+isolation_source,reactor sediemnt sample 6,1
+isolation_source,reactor sediemnt sample 4,1
+isolation_source,reactor samples,1
+isolation_source,reactor sample3,1
+isolation_source,reactor sample 56,1
+isolation_source,reactor sample 15,1
+isolation_source,reactor,1
+isolation_source,rare earth mining areas gxm a 3,1
+isolation_source,roadside slope,1
+isolation_source,rnalater blank,1
+isolation_source,riverwater june t7 1 10 r1,1
+isolation_source,rice-crayfish coculture system,1
+isolation_source,rice paddy soils,1
+isolation_source,rain13,1
+isolation_source,r3 reactor,1
+isolation_source,qy lake,1
+isolation_source,quantuck bay - +n a - 6/21/2016 - rrna reduced,1
+isolation_source,qn lakes bottom,1
+isolation_source,qinghai-tibet research of grassland,1
+env_local_scale,pot,1
+env_local_scale,oral swab,1
+env_local_scale,not colleted,1
+env_local_scale,envo:01001406,1
+env_local_scale,envo:01000028,1
+isolation_source,sample site 2,1
+isolation_source,sample no9 bloc1 soil arcola,1
+isolation_source,s45,1
+isolation_source,s30,1
+isolation_source,s225,1
+isolation_source,sf1,1
+isolation_source,sewage0-1,1
+env_local_scale,diet,1
+env_local_scale,antrum and corpus,1
+isolation_source,pyd1-2-its,1
+isolation_source,s223,1
+isolation_source,s168,1
+isolation_source,s156,1
+isolation_source,s101,1
+isolation_source,s xylem n20 b,1
+isolation_source,rock biofilm 1,1
+isolation_source,scope,1
+isolation_source,sbd1-2-its,1
+isolation_source,sargassum31,1
+isolation_source,soil 18,1
+isolation_source,soil 162,1
+isolation_source,soil 15 0 1,1
+isolation_source,soil 13,1
+isolation_source,sand,1
+isolation_source,san francisco bay,1
+isolation_source,sample421,1
+isolation_source,sample350,1
+isolation_source,sample349,1
+isolation_source,sample282,1
+isolation_source,sample252,1
+isolation_source,sample15,1
+isolation_source,sample046,1
+env_medium,envo:00005795,1
+env_medium,envo:00005784,1
+env_medium,envo:00005769,1
+env_medium,envo:00005749,1
+env_medium,envo:00005740,1
+env_medium,envo:00004683,1
+env_medium,envo:00002697,1
+env_medium,envo:00002483,1
+env_medium,diatoms,1
+isolation_source,setiment sample,1
+isolation_source,seston,1
+isolation_source,sentinel monitoring points,1
+isolation_source,seedling roots,1
+isolation_source,seamud,1
+isolation_source,seafloor,1
+isolation_source,sea ice,1
+isolation_source,stool kd567,1
+isolation_source,smallgranules,1
+isolation_source,slaughter,1
+isolation_source,site cb,1
+isolation_source,site ar,1
+isolation_source,sink,1
+isolation_source,silty clay loam root soil 5,1
+isolation_source,ship 6,1
+isolation_source,shell rock,1
+isolation_source,south sea,1
+isolation_source,south indian ocean20,1
+isolation_source,south china sea 1000n 393,1
+isolation_source,south china sea 1000n 372,1
+env_medium,envo:01000219,1
+env_medium,envo:01000210,1
+env_medium,envo:0010487,1
+isolation_source,surface sample,1
+isolation_source,sulphate reducing microcosm,1
+isolation_source,sulfate reduction enrichment culture,1
+isolation_source,south china sea 1000n 254,1
+isolation_source,sort3awelld13,1
+isolation_source,soilsample,1
+isolation_source,soilc9f,1
+isolation_source,soila39b,1
+isolation_source,soil sample,1
+isolation_source,soil dna,1
+isolation_source,soil 453,1
+isolation_source,soil 45,1
+isolation_source,soil 238,1
+isolation_source,storm water 30,1
+isolation_source,stool46,1
+isolation_source,stool kr 1175,1
+isolation_source,topsoil15,1
+isolation_source,tmwrf57,1
+isolation_source,tmwrf35,1
+isolation_source,tisuue,1
+isolation_source,the surface of filling particles in fixed-bed biofilter,1
+isolation_source,the abandoned mining area,1
+isolation_source,stool kd232,1
+isolation_source,stool 49,1
+isolation_source,stomach sample 5220014,1
+isolation_source,sterile animal operating room,1
+isolation_source,steele creek branch - tullamarine,1
+isolation_source,specific pathogen free spf mice,1
+isolation_source,south yarra main - south melbourne,1
+isolation_source,"synechocystis spp., pcc 6803 with discovery bay inner source innoculum; bi-weekly passaging; biological replicate b; tube 173; pre-cryo endpoint",1
+isolation_source,sy day85 oxic b,1
+isolation_source,surface waters,1
+isolation_source,"synechocystis spp., pcc 6803 with strawberry creek south source innoculum; weekly passaging; biological replicate c; tube 9; pre-cryo endpoint",1
+isolation_source,undisturbed sample,1
+isolation_source,uncultured archaeon,1
+isolation_source,unassigned sequencing reads,1
+isolation_source,tz-d-03,1
+isolation_source,tumor,1
+isolation_source,treatment plant,1
+isolation_source,treated with methane and nitrite,1
+isolation_source,treated municipal sewage49,1
+isolation_source,suburban unmanaged land,1
+isolation_source,subtropical monsoon climate,1
+isolation_source,"subalpine grassland, elevational gradient 3300",1
+isolation_source,subalpine,1
+isolation_source,stunted seedling,1
+isolation_source,stream water,1
+isolation_source,topsoil37,1
+isolation_source,wa.jul8,1
+isolation_source,w2 42 landfill,1
+isolation_source,w10ncb1,1
+isolation_source,w-pbc,1
+isolation_source,"vivo7 fec vlp jun21 m20, virome sequencing",1
+isolation_source,"vivo6-fec-16s-jun16 m42, 16s sequencing",1
+isolation_source,"vivo6-fec-16s-jun13 m37, 16s sequencing",1
+isolation_source,vineyard,1
+isolation_source,vegetated sediment 3 3,1
+isolation_source,v. coralliilyticus re22 culture,1
+isolation_source,texas usa,1
+isolation_source,tertiary partial denitrification-anammox biofilter 1,1
+isolation_source,tea garden,1
+isolation_source,taiwan strait,1
+isolation_source,t2090,1
+isolation_source,t2 reactor,1
+isolation_source,upstream34,1
+isolation_source,upstream,1
+env_broad_scale,animal house,1
+env_broad_scale,envo:00000461,1
+env_broad_scale,envo:00000450,1
+env_broad_scale,envo:00000429,1
 env_broad_scale,envo: 00000428,1
-isolation_source,wwtp82,1
-isolation_source,wwtp96,1
-isolation_source,"xiaoyi city, lvliang city, shanxi province, china",1
-isolation_source,"xinxiang, henan, china",1
-isolation_source,yang river7,1
-isolation_source,"zhengzhou, henan province",1
-isolation_source,zhj n,1
-isolation_source,"zhuhai city, guangdong province",1
-isolation_source,zii26 13c labeled 2,1
-isolation_source,zn4-4,1
+env_broad_scale,envo: 00000022,1
+env_broad_scale,env:00000428,1
 env_broad_scale,commercial mock community,1
+env_broad_scale,cec,1
+env_broad_scale,artificial,1
+isolation_source,winogradsky columns,1
+isolation_source,whole animal,1
+isolation_source,wheat straw residue,1
+isolation_source,wheat root52,1
+isolation_source,"wisconsin, united states",1
+isolation_source,zn4-4,1
+isolation_source,zii26 13c labeled 2,1
+isolation_source,"zhuhai city, guangdong province",1
+isolation_source,zhj n,1
+isolation_source,"zhengzhou, henan province",1
+isolation_source,yang river7,1
+isolation_source,"xinxiang, henan, china",1
+isolation_source,"xiaoyi city, lvliang city, shanxi province, china",1
+isolation_source,wwtp96,1
+isolation_source,wwtp82,1
 isolation_source,wwtp162,1
+isolation_source,wwtp outlet,1
+isolation_source,wtp,1
+isolation_source,wivenhoe-ethane-3rd-enrichment-rep2,1
+env_broad_scale,envo:00002066,1
