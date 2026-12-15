@@ -1,5 +1,7 @@
 # How reusable is metagenome metadata in NCBI BioSample?
 
+[![CI](https://github.com/Su3r3n/pubmed/actions/workflows/ci.yml/badge.svg?branch=biosample-harvester)](https://github.com/Su3r3n/pubmed/actions/workflows/ci.yml)
+
 Public metagenomes are only useful to others if their samples say **what was
 sampled, where and when**. The MIxS standard asks for exactly that
 (`env_broad_scale`, `env_local_scale`, `env_medium`, `collection_date`,
@@ -23,21 +25,27 @@ curation?
 
 ## Results
 
-> TODO after the first real run: paste the headline numbers from
-> `results/summary.md` and embed the figure below.
-
-![Funnel of metadata quality](results/funnel.png)
+> TODO after manual verification of `results/manual_audit_30.csv`: paste the
+> headline numbers from `results/summary.md`, audit accuracy, and embed the figures.
 
 `results/` contains:
 
 | file | what |
 |---|---|
-| `summary.md` | headline numbers, funnel and per-type table |
-| `funnel.png` | main figure: how many samples pass each check |
+| `summary.md` | headline numbers, funnel, independent checks, CIs, per-type/year/BioProject tables |
+| `funnel.png` | main figure: how many samples pass each sequential check |
+| `independent_checks.png` | order-independent pass rate for each individual check |
 | `completeness.png` | per-field completeness by metagenome type |
-| `by_organism.csv` | the same as a table |
+| `reusable_estimates.csv` | per-type, unweighted, and `total_in_ncbi`-weighted `reusable` rates with 95% CIs |
+| `independent_checks.csv` | counts and shares passing each check independently |
+| `by_organism.csv` | completeness, ENVO usage, consistency, and reusable rates by metagenome type |
+| `by_year.csv` | per-submission-year completeness and reusable counts |
+| `bioproject_summary.csv` | unique BioProjects and top-10 project concentration per metagenome type |
+| `bioprojects_top10.csv` | 10 largest BioProjects in the sample and their reusable rates |
 | `label_variety.csv` | how many spellings of `env_medium` end up in each category |
 | `unmapped_labels.csv` | labels no rule matched, most frequent first |
+| `manual_audit_30.csv` | stratified 30-sample sheet for manual rule verification |
+| `sequential_recent/` | archived snapshot from sequential newest-first sampling (`-seed 0`) for comparison |
 
 ## Run
 
@@ -69,17 +77,38 @@ cd analysis/metadata-quality && python -m pytest
   queries, how many records NCBI had and how many were fetched, and when.
 - Raw data is not committed: it is re-created by `run.sh`.
 
+## Methods
+
+### Sampling (`uniform_uid`)
+
+- For each of the eight metagenome organism queries (`"<type> metagenome"[Organism]`), the Go harvester paginates through all matching UIDs via NCBI E-utilities `esearch` (`usehistory=y`, `retmax=10000`) and saves the full UID list under `data/uids/`.
+- From each organism's full UID list, `2,000` UIDs are drawn uniformly without replacement using a deterministic per-type seed (`seed=42` + organism index, `rand.Perm`), then fetched in batches of `200` via `efetch` HTTP POST. Passing `-seed 0` switches to sequential newest-first harvesting (an earlier sequential snapshot is archived in `results/sequential_recent/`).
+- `data/biosamples.jsonl.manifest.json` records the sampling method, seed, `total_in_ncbi`, `uids_fetched`, UID file path, `fetched` count, and timestamps.
+
+### Normalization and MIxS checks
+
+- **Missing-value handling:** case- and whitespace-insensitive matching against the INSDC missing-value vocabulary (`missing`, `not collected`, `not applicable`, `not provided`, `restricted access`, `n/a`, `unknown`, `-`, empty strings) plus common submitter typos (e.g., `not aplicabile`, `unkown`, `not colected`). Applied uniformly across all checks.
+- **Habitat mapping & consistency:** ordered, auditable regular-expression rules inspect `env_medium`, `isolation_source`, `env_local_scale`, `host_body_site`, `raw:sample type`, and `env_broad_scale` in priority order, strip ontology IDs, and check whether the mapped category is consistent with the sample's NCBI metagenome organism name. Unmatched labels are logged to `results/unmapped_labels.csv`.
+- **MIxS completeness & format:** checks whether all three MIxS `env_*` fields are filled, `collection_date` matches ISO 8601 or legacy INSDC (`DD-Mon-YYYY`), `geo_loc_name` is non-missing, and `lat_lon` matches MIxS decimal-degree `N/S E/W` bounds.
+- **Reporting:** computes both a sequential funnel (`funnel.csv`), order-independent per-check pass rates (`independent_checks.csv`), and a breakdown by BioSample `submission_date` year (`by_year.csv`).
+
+### Weighting and uncertainty
+
+- Overall `reusable` is reported both as the **unweighted mean** across the 8 metagenome types and as a **`total_in_ncbi`-weighted estimate** using each type's full count in NCBI from the manifest (`reusable_estimates.csv`).
+- **95% confidence intervals** (per type, unweighted overall, and weighted overall) are computed via stratified **BioProject cluster bootstrap** (`1,000` replicates, `seed=42`), resampling BioProject clusters with replacement within each metagenome type. Samples without a BioProject link are treated as singleton clusters of size 1.
+
 ## How it works
 
 ```
 services/biosample-harvester/     Go, standard library only
   internal/eutils      E-utilities client: shared rate limit, retries on 429/5xx,
-                       search history (WebEnv) for paging
-  internal/biosample   streaming XML parser -> flat records with every attribute
-  cmd/harvester        CLI: one query per metagenome type, JSONL + manifest
-analysis/metadata-quality/        Python, pandas + matplotlib
+                       paginated ESearch + HTTP POST EFetch by UIDs
+  internal/biosample   streaming XML parser -> flat records with attributes & BioProject
+  cmd/harvester        CLI: uniform_uid or sequential sampling, JSONL + UIDs + manifest
+analysis/metadata-quality/        Python, pandas + numpy + matplotlib
   normalize.py         missing-value vocabulary, habitat rules, date/lat_lon checks
-  analyze.py           per-sample table, funnel, figures, summary
+  analyze.py           per-sample table, funnel, independent checks, weighted CIs, figures
+  make_audit.py        stratified 30-sample sheet for manual precision checking
 ```
 
 The harvester is a rewrite of this repository's earlier PubMed ingestor
@@ -92,15 +121,9 @@ check and to argue with. `unmapped_labels.csv` shows what the rules miss.
 
 ## Limitations
 
-- **Sample, not census.** At most 2,000 records per type are taken in NCBI's default
-  search order, which is not random, so some periods or submitters may be
-  over-represented. Results describe this sample, not all of BioSample.
-- **Organism name as ground truth is weak.** "Category agrees with organism
-  name" only catches gross contradictions (soil metagenome labelled feces).
-- **Rules are mine.** Category boundaries (is rumen content "gut content"?)
-  are judgement calls; a different rule set gives somewhat different shares.
-- **Format, not truth.** A valid `lat_lon` can still be the wrong place. The
-  checks show that metadata is usable, not that it is correct.
-- **Only BioSample.** Run-level metadata in SRA and project descriptions in
-  BioProject are not used, and some submitters put the environment there.
-- No ontology resolution: ENVO IDs are counted, not looked up or validated.
+- **Manual rules:** Category boundaries and typo rules are hand-crafted judgement calls (`HABITAT_RULES` / `EXPECTED`); a different rule set shifts intermediate mapping rates. Manual verification of a stratified 30-sample audit sheet (`results/manual_audit_30.csv`) is pending before finalizing the Results section.
+- **Unlinked ENA/DDBJ records underestimate cluster variance:** In NCBI BioSample XML, mirrored ENA (`SAME*`) records and some DDBJ/NCBI records omit `<Links target="bioproject">`. Because unlinked samples are treated as singleton clusters in the BioProject bootstrap, the 95% confidence intervals may underestimate true project-level clustering variance.
+- **No ontology resolution:** ENVO/UBERON IDs are detected for presence counts, not resolved or validated against ontology hierarchies; records carrying only bare ontology IDs without text labels remain unmapped.
+- **Scope (8 metagenome types, weak organism ground truth):** Results cover 8 selected metagenome organism names (`2,000` uniformly sampled UIDs per type) rather than all of BioSample, and checking against the organism name only catches gross contradictions (e.g., soil metagenome labelled feces).
+- **Point-in-time snapshot:** Harvested on **2026-12-15** (exact `total_in_ncbi` counts are recorded in `data/biosamples.jsonl.manifest.json`); NCBI BioSample grows and is re-annotated continuously.
+- **Format, not ground truth, and BioSample only:** A valid `lat_lon` or ISO date can still be inaccurate, and metadata stored only in SRA runs or BioProject descriptions is not included.
