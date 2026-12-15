@@ -37,28 +37,29 @@ var defaultOrganisms = []string{
 }
 
 type termStat struct {
-	Query   string `json:"query"`
-	Total   int    `json:"total_in_ncbi"`
-	Fetched int    `json:"fetched"`
-	Error   string `json:"error,omitempty"`
+	Query       string `json:"query"`
+	Total       int    `json:"total_in_ncbi"`
+	UIDsFetched int    `json:"uids_fetched"`
+	UIDFile     string `json:"uid_file,omitempty"`
+	Fetched     int    `json:"fetched"`
+	Error       string `json:"error,omitempty"`
 }
 
 type manifest struct {
-	StartedAt   time.Time  `json:"started_at"`
-	FinishedAt  time.Time  `json:"finished_at"`
-	PerTerm     int        `json:"per_term_limit"`
-	Sampling    string     `json:"sampling"`
-	Seed        int64      `json:"seed"`
-	SampleBlock int        `json:"sample_block,omitempty"`
-	Terms       []termStat `json:"terms"`
+	StartedAt  time.Time  `json:"started_at"`
+	FinishedAt time.Time  `json:"finished_at"`
+	PerTerm    int        `json:"per_term_limit"`
+	Method     string     `json:"method"`
+	Seed       int64      `json:"seed"`
+	Terms      []termStat `json:"terms"`
 }
 
 func main() {
 	orgs := flag.String("organisms", strings.Join(defaultOrganisms, ","), "comma-separated NCBI organism names")
 	perTerm := flag.Int("per-term", 2000, "max records per organism (0 = all; careful, some have 100k+)")
 	batch := flag.Int("batch", 200, "records per EFetch request")
-	seed := flag.Int64("seed", 42, "random seed for block sampling across NCBI results (0 = take first N sequentially)")
-	sampleBlock := flag.Int("sample-block", 25, "records per random block when -seed != 0")
+	uidPage := flag.Int("uid-page", 10000, "UIDs per ESearch page when collecting full ID list")
+	seed := flag.Int64("seed", 42, "random seed for uniform UID sampling (0 = take first N sequentially)")
 	out := flag.String("out", "data/biosamples.jsonl", "output JSON Lines file")
 	email := flag.String("email", os.Getenv("NCBI_EMAIL"), "contact email sent to NCBI (or NCBI_EMAIL)")
 	flag.Parse()
@@ -73,8 +74,15 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 
-	if err := os.MkdirAll(filepath.Dir(*out), 0o755); err != nil {
+	dataDir := filepath.Dir(*out)
+	if err := os.MkdirAll(dataDir, 0o755); err != nil {
 		log.Fatal(err)
+	}
+	uidDir := filepath.Join(dataDir, "uids")
+	if *seed != 0 {
+		if err := os.MkdirAll(uidDir, 0o755); err != nil {
+			log.Fatal(err)
+		}
 	}
 	f, err := os.Create(*out)
 	if err != nil {
@@ -85,18 +93,15 @@ func main() {
 	defer w.Flush()
 	enc := json.NewEncoder(w)
 
-	sampling := "sequential"
-	blockMeta := 0
+	method := "sequential"
 	if *seed != 0 {
-		sampling = "random_blocks"
-		blockMeta = *sampleBlock
+		method = "uniform_uid"
 	}
 	m := manifest{
-		StartedAt:   time.Now().UTC(),
-		PerTerm:     *perTerm,
-		Sampling:    sampling,
-		Seed:        *seed,
-		SampleBlock: blockMeta,
+		StartedAt: time.Now().UTC(),
+		PerTerm:   *perTerm,
+		Method:    method,
+		Seed:      *seed,
 	}
 	seen := map[string]bool{}
 
@@ -105,20 +110,22 @@ func main() {
 		if org == "" {
 			continue
 		}
-		termSeed := int64(0)
-		if *seed != 0 {
-			termSeed = *seed + int64(i)
-		}
 		query := fmt.Sprintf("%q[Organism]", org)
-		st := harvest(ctx, client, query, *perTerm, *batch, *sampleBlock, termSeed, func(r biosample.Record) error {
+		emit := func(r biosample.Record) error {
 			if seen[r.Accession] {
 				return nil
 			}
 			seen[r.Accession] = true
 			r.Query = org
 			return enc.Encode(r)
-		})
-		log.Printf("%-24s total=%-8d fetched=%d %s", org, st.Total, st.Fetched, st.Error)
+		}
+		var st termStat
+		if *seed == 0 {
+			st = harvestSequential(ctx, client, query, *perTerm, *batch, emit)
+		} else {
+			st = harvestUniform(ctx, client, org, query, *perTerm, *batch, *uidPage, uidDir, *seed+int64(i), emit)
+		}
+		log.Printf("%-24s total=%-8d uids=%-8d fetched=%d %s", org, st.Total, st.UIDsFetched, st.Fetched, st.Error)
 		m.Terms = append(m.Terms, st)
 		if ctx.Err() != nil {
 			break
@@ -134,61 +141,82 @@ func main() {
 	log.Printf("wrote %d unique samples to %s, manifest %s", len(seen), *out, manPath)
 }
 
-type page struct {
-	start int
-	size  int
+// sampleIDs picks limit UIDs uniformly without replacement using seed
+// (preserving original order), or returns the first limit UIDs when seed == 0.
+func sampleIDs(uids []string, limit int, seed int64) []string {
+	if limit <= 0 || limit >= len(uids) {
+		out := make([]string, len(uids))
+		copy(out, uids)
+		return out
+	}
+	if seed == 0 {
+		out := make([]string, limit)
+		copy(out, uids[:limit])
+		return out
+	}
+	idx := rand.New(rand.NewSource(seed)).Perm(len(uids))[:limit]
+	sort.Ints(idx)
+	out := make([]string, limit)
+	for i, pos := range idx {
+		out[i] = uids[pos]
+	}
+	return out
 }
 
-// planPages chooses which [start, start+size) slices of an NCBI search result
-// to fetch. When seed != 0 and limit < total, it draws non-overlapping blocks
-// uniformly across all available records so the sample is not biased toward
-// the newest submissions.
-func planPages(total, limit, batch, sampleBlock int, seed int64) []page {
-	if total <= 0 || batch <= 0 {
-		return nil
+func harvestUniform(ctx context.Context, c *eutils.Client, org, query string, limit, batch, uidPage int, uidDir string, seed int64, emit func(biosample.Record) error) termStat {
+	st := termStat{Query: query}
+	if uidPage <= 0 {
+		uidPage = 10000
 	}
-	want := total
-	if limit > 0 && limit < want {
-		want = limit
-	}
-	if seed != 0 && want < total {
-		blk := sampleBlock
-		if blk <= 0 || blk > batch {
-			blk = batch
+	var uids []string
+	for start := 0; ; start += uidPage {
+		res, err := c.SearchPage(ctx, "biosample", query, start, uidPage)
+		if err != nil {
+			st.Error = fmt.Sprintf("esearch at %d: %v", start, err)
+			return st
 		}
-		if blk > want {
-			blk = want
+		st.Total = res.Count
+		if len(res.IDs) == 0 {
+			break
 		}
-		numBlocks := total / blk
-		needBlocks := (want + blk - 1) / blk
-		if needBlocks < numBlocks {
-			perm := rand.New(rand.NewSource(seed)).Perm(numBlocks)[:needBlocks]
-			sort.Ints(perm)
-			pages := make([]page, 0, needBlocks)
-			rem := want
-			for _, b := range perm {
-				sz := blk
-				if sz > rem {
-					sz = rem
-				}
-				pages = append(pages, page{start: b * blk, size: sz})
-				rem -= sz
-			}
-			return pages
+		uids = append(uids, res.IDs...)
+		if len(uids) >= res.Count {
+			break
 		}
 	}
-	pages := make([]page, 0, (want+batch-1)/batch)
-	for start := 0; start < want; start += batch {
-		sz := batch
-		if start+sz > want {
-			sz = want - start
-		}
-		pages = append(pages, page{start: start, size: sz})
+	st.UIDsFetched = len(uids)
+	slug := strings.ReplaceAll(strings.ToLower(org), " ", "_")
+	uidPath := filepath.Join(uidDir, slug+".txt")
+	if err := os.WriteFile(uidPath, []byte(strings.Join(uids, "\n")+"\n"), 0o644); err != nil {
+		st.Error = fmt.Sprintf("write uids: %v", err)
+		return st
 	}
-	return pages
+	st.UIDFile = filepath.ToSlash(uidPath)
+	log.Printf("%-24s collected %d/%d UIDs -> %s", org, len(uids), st.Total, st.UIDFile)
+
+	chosen := sampleIDs(uids, limit, seed)
+	for start := 0; start < len(chosen); start += batch {
+		end := start + batch
+		if end > len(chosen) {
+			end = len(chosen)
+		}
+		body, err := c.FetchIDs(ctx, "biosample", chosen[start:end])
+		if err != nil {
+			st.Error = fmt.Sprintf("efetch batch %d: %v", start, err)
+			return st
+		}
+		if _, err := biosample.Parse(bytes.NewReader(body), func(r biosample.Record) error {
+			st.Fetched++
+			return emit(r)
+		}); err != nil {
+			st.Error = fmt.Sprintf("parse batch %d: %v", start, err)
+			return st
+		}
+	}
+	return st
 }
 
-func harvest(ctx context.Context, c *eutils.Client, query string, limit, batch, sampleBlock int, seed int64, emit func(biosample.Record) error) termStat {
+func harvestSequential(ctx context.Context, c *eutils.Client, query string, limit, batch int, emit func(biosample.Record) error) termStat {
 	st := termStat{Query: query}
 	h, err := c.Search(ctx, "biosample", query)
 	if err != nil {
@@ -196,10 +224,18 @@ func harvest(ctx context.Context, c *eutils.Client, query string, limit, batch, 
 		return st
 	}
 	st.Total = h.Count
-	for _, pg := range planPages(h.Count, limit, batch, sampleBlock, seed) {
-		body, err := c.Fetch(ctx, "biosample", h, pg.start, pg.size)
+	want := h.Count
+	if limit > 0 && limit < want {
+		want = limit
+	}
+	for start := 0; start < want; start += batch {
+		size := batch
+		if start+size > want {
+			size = want - start
+		}
+		body, err := c.Fetch(ctx, "biosample", h, start, size)
 		if err != nil {
-			st.Error = fmt.Sprintf("at %d: %v", pg.start, err)
+			st.Error = fmt.Sprintf("at %d: %v", start, err)
 			return st
 		}
 		n, err := biosample.Parse(bytes.NewReader(body), func(r biosample.Record) error {
@@ -207,7 +243,7 @@ func harvest(ctx context.Context, c *eutils.Client, query string, limit, batch, 
 			return emit(r)
 		})
 		if err != nil {
-			st.Error = fmt.Sprintf("at %d: %v", pg.start, err)
+			st.Error = fmt.Sprintf("at %d: %v", start, err)
 			return st
 		}
 		if n == 0 {

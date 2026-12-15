@@ -15,6 +15,7 @@ type Record struct {
 	SubmissionDate string            `json:"submission_date,omitempty"`
 	TaxID          string            `json:"taxid,omitempty"`
 	Organism       string            `json:"organism,omitempty"`
+	BioProject     string            `json:"bioproject,omitempty"`
 	Package        string            `json:"package,omitempty"`
 	Attributes     map[string]string `json:"attributes"`
 	// RawNames maps each harmonized name back to the name the submitter typed.
@@ -37,6 +38,11 @@ type xmlSample struct {
 		Harmonized string `xml:"harmonized_name,attr"`
 		Value      string `xml:",chardata"`
 	} `xml:"Attributes>Attribute"`
+	Links []struct {
+		Target string `xml:"target,attr"`
+		Label  string `xml:"label,attr"`
+		Value  string `xml:",chardata"`
+	} `xml:"Links>Link"`
 }
 
 // Parse streams <BioSample> elements out of an EFetch response and calls
@@ -76,11 +82,22 @@ func Parse(r io.Reader, emit func(Record) error) (int, error) {
 }
 
 func toRecord(s xmlSample) Record {
+	bp := ""
+	for _, l := range s.Links {
+		if strings.EqualFold(l.Target, "bioproject") {
+			bp = strings.TrimSpace(l.Label)
+			if bp == "" {
+				bp = strings.TrimSpace(l.Value)
+			}
+			break
+		}
+	}
 	rec := Record{
 		Accession:      s.Accession,
 		SubmissionDate: s.SubmissionDate,
 		TaxID:          s.Description.Organism.TaxID,
 		Organism:       s.Description.Organism.Name,
+		BioProject:     bp,
 		Package:        strings.TrimSpace(s.Package),
 		Attributes:     make(map[string]string, len(s.Attributes)),
 		RawNames:       make(map[string]string),

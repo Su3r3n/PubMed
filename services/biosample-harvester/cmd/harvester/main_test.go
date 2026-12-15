@@ -2,52 +2,49 @@ package main
 
 import (
 	"reflect"
+	"strconv"
 	"testing"
 )
 
-func TestPlanPagesRandomBlocks(t *testing.T) {
-	pages := planPages(100000, 2000, 200, 25, 42)
-	if len(pages) != 80 {
-		t.Fatalf("want 80 blocks of 25, got %d", len(pages))
+func TestSampleIDsUniform(t *testing.T) {
+	uids := make([]string, 1000)
+	for i := range uids {
+		uids[i] = strconv.Itoa(i + 1)
 	}
-	gotTotal := 0
-	prevEnd := 0
-	for i, p := range pages {
-		if p.start < prevEnd {
-			t.Fatalf("page %d overlaps or is unsorted: prevEnd=%d start=%d", i, prevEnd, p.start)
+	got := sampleIDs(uids, 100, 42)
+	if len(got) != 100 {
+		t.Fatalf("want 100 UIDs, got %d", len(got))
+	}
+	seen := map[string]bool{}
+	prev := 0
+	for _, id := range got {
+		if seen[id] {
+			t.Fatalf("duplicate UID %s", id)
 		}
-		if p.start+p.size > 100000 {
-			t.Fatalf("page %d out of range: %+v", i, p)
+		seen[id] = true
+		n, _ := strconv.Atoi(id)
+		if n <= prev {
+			t.Fatalf("expected ascending original order, got %d after %d", n, prev)
 		}
-		prevEnd = p.start + p.size
-		gotTotal += p.size
+		prev = n
 	}
-	if gotTotal != 2000 {
-		t.Fatalf("want 2000 records planned, got %d", gotTotal)
+	if prev < 500 {
+		t.Errorf("expected spread across all 1000 UIDs, max index was %d", prev)
 	}
-	// Must span far beyond the first 2000 records.
-	if pages[len(pages)-1].start < 10000 {
-		t.Errorf("expected spread across archive, max start was %d", pages[len(pages)-1].start)
+	if !reflect.DeepEqual(got, sampleIDs(uids, 100, 42)) {
+		t.Fatal("sampleIDs is not deterministic for same seed")
 	}
-	// Deterministic for same seed, different for another seed.
-	again := planPages(100000, 2000, 200, 25, 42)
-	if !reflect.DeepEqual(pages, again) {
-		t.Fatal("planPages is not deterministic for same seed")
-	}
-	other := planPages(100000, 2000, 200, 25, 43)
-	if reflect.DeepEqual(pages, other) {
-		t.Fatal("different seeds produced identical pages")
+	if reflect.DeepEqual(got, sampleIDs(uids, 100, 43)) {
+		t.Fatal("different seeds produced identical samples")
 	}
 }
 
-func TestPlanPagesSequential(t *testing.T) {
-	p1 := planPages(500, 350, 200, 25, 0)
-	want := []page{{0, 200}, {200, 150}}
-	if !reflect.DeepEqual(p1, want) {
-		t.Fatalf("seed=0: want %+v, got %+v", want, p1)
+func TestSampleIDsSequential(t *testing.T) {
+	uids := []string{"10", "20", "30", "40"}
+	if got := sampleIDs(uids, 2, 0); !reflect.DeepEqual(got, []string{"10", "20"}) {
+		t.Fatalf("seed=0: got %v", got)
 	}
-	p2 := planPages(350, 2000, 200, 25, 42)
-	if !reflect.DeepEqual(p2, want) {
-		t.Fatalf("limit>=total: want %+v, got %+v", want, p2)
+	if got := sampleIDs(uids, 10, 42); !reflect.DeepEqual(got, uids) {
+		t.Fatalf("limit>=len: got %v", got)
 	}
 }

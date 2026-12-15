@@ -16,6 +16,7 @@ import (
 	"net/url"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -72,41 +73,58 @@ type History struct {
 	QueryKey string
 }
 
+// SearchResult holds one page of ESearch UIDs together with the server history.
+type SearchResult struct {
+	History
+	IDs []string
+}
+
 // Search runs ESearch with usehistory=y so the IDs stay on the server
 // and can be fetched page by page with Fetch.
 func (c *Client) Search(ctx context.Context, db, term string) (History, error) {
+	res, err := c.SearchPage(ctx, db, term, 0, 0)
+	return res.History, err
+}
+
+// SearchPage runs ESearch with usehistory=y and returns up to max UIDs starting at start.
+func (c *Client) SearchPage(ctx context.Context, db, term string, start, max int) (SearchResult, error) {
 	p := url.Values{}
 	p.Set("db", db)
 	p.Set("term", term)
 	p.Set("usehistory", "y")
-	p.Set("retmax", "0")
+	p.Set("retstart", strconv.Itoa(start))
+	p.Set("retmax", strconv.Itoa(max))
 	p.Set("retmode", "json")
 
-	body, err := c.get(ctx, "esearch.fcgi", p)
+	body, err := c.do(ctx, http.MethodGet, "esearch.fcgi", p)
 	if err != nil {
-		return History{}, err
+		return SearchResult{}, err
 	}
 	var r struct {
 		ESearchResult struct {
-			Count     string `json:"count"`
-			WebEnv    string `json:"webenv"`
-			QueryKey  string `json:"querykey"`
+			Count     string   `json:"count"`
+			WebEnv    string   `json:"webenv"`
+			QueryKey  string   `json:"querykey"`
+			IDList    []string `json:"idlist"`
 			ErrorList *struct {
 				PhraseNotFound []string `json:"phrasesnotfound"`
 			} `json:"errorlist"`
 		} `json:"esearchresult"`
 	}
 	if err := json.Unmarshal(body, &r); err != nil {
-		return History{}, fmt.Errorf("esearch: decode: %w", err)
+		return SearchResult{}, fmt.Errorf("esearch: decode: %w", err)
 	}
 	n, err := strconv.Atoi(r.ESearchResult.Count)
 	if err != nil {
-		return History{}, fmt.Errorf("esearch: bad count %q", r.ESearchResult.Count)
+		return SearchResult{}, fmt.Errorf("esearch: bad count %q", r.ESearchResult.Count)
 	}
 	if r.ESearchResult.ErrorList != nil && len(r.ESearchResult.ErrorList.PhraseNotFound) > 0 {
-		return History{}, fmt.Errorf("esearch: phrase not found: %v", r.ESearchResult.ErrorList.PhraseNotFound)
+		return SearchResult{}, fmt.Errorf("esearch: phrase not found: %v", r.ESearchResult.ErrorList.PhraseNotFound)
 	}
-	return History{Count: n, WebEnv: r.ESearchResult.WebEnv, QueryKey: r.ESearchResult.QueryKey}, nil
+	return SearchResult{
+		History: History{Count: n, WebEnv: r.ESearchResult.WebEnv, QueryKey: r.ESearchResult.QueryKey},
+		IDs:     r.ESearchResult.IDList,
+	}, nil
 }
 
 // Fetch returns one page of full XML records from a search history.
@@ -118,10 +136,22 @@ func (c *Client) Fetch(ctx context.Context, db string, h History, start, max int
 	p.Set("retstart", strconv.Itoa(start))
 	p.Set("retmax", strconv.Itoa(max))
 	p.Set("retmode", "xml")
-	return c.get(ctx, "efetch.fcgi", p)
+	return c.do(ctx, http.MethodGet, "efetch.fcgi", p)
 }
 
-func (c *Client) get(ctx context.Context, endpoint string, p url.Values) ([]byte, error) {
+// FetchIDs fetches full XML records for an explicit list of UIDs via HTTP POST.
+func (c *Client) FetchIDs(ctx context.Context, db string, ids []string) ([]byte, error) {
+	if len(ids) == 0 {
+		return nil, fmt.Errorf("efetch: no IDs provided")
+	}
+	p := url.Values{}
+	p.Set("db", db)
+	p.Set("id", strings.Join(ids, ","))
+	p.Set("retmode", "xml")
+	return c.do(ctx, http.MethodPost, "efetch.fcgi", p)
+}
+
+func (c *Client) do(ctx context.Context, method, endpoint string, p url.Values) ([]byte, error) {
 	if c.APIKey != "" {
 		p.Set("api_key", c.APIKey)
 	}
@@ -131,7 +161,11 @@ func (c *Client) get(ctx context.Context, endpoint string, p url.Values) ([]byte
 	if c.Email != "" {
 		p.Set("email", c.Email)
 	}
-	reqURL := c.BaseURL + "/" + endpoint + "?" + p.Encode()
+	encoded := p.Encode()
+	reqURL := c.BaseURL + "/" + endpoint
+	if method == http.MethodGet {
+		reqURL += "?" + encoded
+	}
 
 	var lastErr error
 	for attempt := 0; attempt < c.MaxRetries; attempt++ {
@@ -141,9 +175,16 @@ func (c *Client) get(ctx context.Context, endpoint string, p url.Values) ([]byte
 		case <-c.tick:
 		}
 
-		req, err := http.NewRequestWithContext(ctx, http.MethodGet, reqURL, nil)
+		var bodyReader io.Reader
+		if method == http.MethodPost {
+			bodyReader = strings.NewReader(encoded)
+		}
+		req, err := http.NewRequestWithContext(ctx, method, reqURL, bodyReader)
 		if err != nil {
 			return nil, err
+		}
+		if method == http.MethodPost {
+			req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 		}
 		resp, err := c.HTTP.Do(req)
 		if err == nil {

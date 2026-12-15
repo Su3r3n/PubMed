@@ -24,6 +24,9 @@
       <Attribute attribute_name="env_medium" harmonized_name="env_medium" display_name="environmental medium">feces [ENVO:00002003]</Attribute>
       <Attribute attribute_name="Isolation source" harmonized_name="isolation_source" display_name="isolation source">Stool</Attribute>
     </Attributes>
+    <Links>
+      <Link type="entrez" target="bioproject" label="PRJNA123456">123456</Link>
+    </Links>
   </BioSample>
   <BioSample access="public" submission_date="2020-11-01T00:00:00.000" id="99" accession="SAMEA99">
     <Description>

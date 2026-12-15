@@ -29,6 +29,9 @@ func TestParseFixture(t *testing.T) {
 	if a.Package != "MIMS.me.human-gut.6.0" {
 		t.Errorf("package = %q", a.Package)
 	}
+	if a.BioProject != "PRJNA123456" {
+		t.Errorf("bioproject = %q", a.BioProject)
+	}
 	if a.Attributes["env_medium"] != "feces [ENVO:00002003]" {
 		t.Errorf("env_medium = %q", a.Attributes["env_medium"])
 	}
