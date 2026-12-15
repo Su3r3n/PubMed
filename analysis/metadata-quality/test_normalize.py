@@ -45,6 +45,13 @@ def test_habitat_priority_and_rules():
     assert habitat({"isolation_source": "epilimnion"})[0] == "freshwater"
     assert habitat({"isolation_source": "hot spring"})[0] == "freshwater"
     assert habitat({"isolation_source": "spring 2020"})[0] is None
+    assert habitat({"isolation_source": "wastwater"})[0] == "wastewater"
+    assert habitat({"isolation_source": "tougue-coating"})[0] == "oral"
+    assert habitat({"isolation_source": "oralcavity"})[0] == "oral"
+    assert habitat({"env_medium": "sulphate-reducing sediement"})[0] == "sediment"
+    assert habitat({"isolation_source": "subtropical reservoirs"})[0] == "freshwater"
+    assert habitat({"isolation_source": "environment"})[0] is None
+    assert habitat({"env_medium": "organic material"})[0] is None
     # env_medium is missing, falls back to isolation_source
     cat, field, _ = habitat({"env_medium": "missing", "isolation_source": "saliva"})
     assert (cat, field) == ("oral", "isolation_source")

@@ -29,8 +29,16 @@ RECORDS = [
 def test_funnel_counts(tmp_path, monkeypatch):
     inp = tmp_path / "in.jsonl"
     inp.write_text("\n".join(json.dumps(r) for r in RECORDS), encoding="utf-8")
+    manifest = tmp_path / "in.jsonl.manifest.json"
+    manifest.write_text(json.dumps({
+        "terms": [
+            {"query": '"human gut metagenome"[Organism]', "total_in_ncbi": 900},
+            {"query": '"soil metagenome"[Organism]', "total_in_ncbi": 100},
+        ]
+    }), encoding="utf-8")
     out = tmp_path / "res"
-    monkeypatch.setattr(sys, "argv", ["analyze.py", "--in", str(inp), "--out", str(out)])
+    monkeypatch.setattr(sys, "argv", ["analyze.py", "--in", str(inp), "--out", str(out),
+                                      "--bootstraps", "200"])
     analyze.main()
 
     f = analyze.pd.read_csv(out / "funnel.csv")
@@ -51,6 +59,13 @@ def test_funnel_counts(tmp_path, monkeypatch):
     assert int(bp_org.loc["ALL", "with_bioproject"]) == 5
     bp_top = analyze.pd.read_csv(out / "bioprojects_top10.csv")
     assert bp_top.iloc[0]["samples"] == 2
+
+    est = analyze.pd.read_csv(out / "reusable_estimates.csv", index_col=0)
+    assert abs(est.loc["ALL (unweighted)", "reusable"] - 1 / 6) < 1e-3
+    assert abs(est.loc["ALL (weighted)", "reusable"] - 0.30) < 1e-3
+    # soil metagenome has PRJNA3 (2 samples) + singleton S6 = 2 clusters
+    assert int(est.loc["soil metagenome", "clusters"]) == 2
+    assert ((est["ci95_low"] <= est["reusable"]) & (est["reusable"] <= est["ci95_high"])).all()
 
     org = analyze.pd.read_csv(out / "by_organism.csv", index_col=0)
     assert org.loc["ALL", "n"] == 6

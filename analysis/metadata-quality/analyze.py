@@ -16,6 +16,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from normalize import (CORE_FIELDS, ENV_TRIAD, EXPECTED, HABITAT_SOURCES,  # noqa: E402
@@ -194,6 +195,99 @@ def by_organism(df: pd.DataFrame) -> pd.DataFrame:
     return g
 
 
+def load_manifest_weights(path: Path | None) -> dict[str, int]:
+    """Read total_in_ncbi per organism from a harvester manifest JSON."""
+    if path is None or not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    weights: dict[str, int] = {}
+    for term in data.get("terms") or []:
+        q = str(term.get("query") or "").strip()
+        if q.endswith("[Organism]"):
+            q = q[:-len("[Organism]")].strip()
+        q = q.strip('"')
+        if q and term.get("total_in_ncbi"):
+            weights[q] = int(term["total_in_ncbi"])
+    return weights
+
+
+def cluster_bootstrap_reusable(
+    df: pd.DataFrame,
+    weights: dict[str, int] | None = None,
+    n_boot: int = 1000,
+    seed: int = 42,
+) -> pd.DataFrame:
+    """Estimate reusable share with 95% CIs via BioProject cluster bootstrap."""
+    rng = np.random.default_rng(seed)
+    orgs = sorted(df["organism"].unique())
+    has_all_weights = bool(weights) and all(weights.get(o, 0) > 0 for o in orgs)
+    total_ncbi = sum(weights[o] for o in orgs) if has_all_weights else 0
+
+    rows = []
+    boots_by_org: list[np.ndarray] = []
+    p_by_org: list[float] = []
+    w_by_org: list[float] = []
+    total_clusters = 0
+
+    for org in orgs:
+        sub = df[df["organism"] == org]
+        clusters = sub["bioproject"].where(
+            sub["bioproject"] != "", "__singleton_" + sub["accession"].astype(str)
+        )
+        cl = sub.assign(_cluster=clusters).groupby("_cluster")["reusable"].agg(["size", "sum"])
+        cl_n = cl["size"].to_numpy(dtype=float)
+        cl_r = cl["sum"].to_numpy(dtype=float)
+        m = len(cl_n)
+        idx = rng.integers(0, m, size=(n_boot, m))
+        boots = cl_r[idx].sum(axis=1) / cl_n[idx].sum(axis=1)
+        p = float(sub["reusable"].mean())
+        w = (weights[org] / total_ncbi) if has_all_weights else (1.0 / len(orgs))
+
+        boots_by_org.append(boots)
+        p_by_org.append(p)
+        w_by_org.append(w)
+        total_clusters += m
+        rows.append({
+            "group": org,
+            "n": int(len(sub)),
+            "total_in_ncbi": int(weights[org]) if (weights and org in weights) else pd.NA,
+            "weight": w,
+            "clusters": int(m),
+            "reusable": p,
+            "ci95_low": float(np.percentile(boots, 2.5)),
+            "ci95_high": float(np.percentile(boots, 97.5)),
+        })
+
+    stacked = np.stack(boots_by_org, axis=0)
+    unw_boots = np.mean(stacked, axis=0)
+    rows.append({
+        "group": "ALL (unweighted)",
+        "n": int(len(df)),
+        "total_in_ncbi": int(total_ncbi) if has_all_weights else pd.NA,
+        "weight": 1.0,
+        "clusters": int(total_clusters),
+        "reusable": float(np.mean(p_by_org)),
+        "ci95_low": float(np.percentile(unw_boots, 2.5)),
+        "ci95_high": float(np.percentile(unw_boots, 97.5)),
+    })
+
+    if has_all_weights:
+        w_arr = np.array(w_by_org, dtype=float)
+        w_boots = np.tensordot(w_arr, stacked, axes=(0, 0))
+        rows.append({
+            "group": "ALL (weighted)",
+            "n": int(len(df)),
+            "total_in_ncbi": int(total_ncbi),
+            "weight": 1.0,
+            "clusters": int(total_clusters),
+            "reusable": float(np.dot(w_arr, np.array(p_by_org))),
+            "ci95_low": float(np.percentile(w_boots, 2.5)),
+            "ci95_high": float(np.percentile(w_boots, 97.5)),
+        })
+
+    return pd.DataFrame(rows).set_index("group")
+
+
 def label_variety(df: pd.DataFrame, records: list[dict]) -> pd.DataFrame:
     """How many different spellings of env_medium end up in each category."""
     med = pd.DataFrame({
@@ -261,17 +355,26 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="inp", default="data/biosamples.jsonl")
     ap.add_argument("--out", default="results")
+    ap.add_argument("--manifest", default=None)
+    ap.add_argument("--bootstraps", type=int, default=1000)
+    ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     records = load(Path(args.inp))
+    man_path = Path(args.manifest) if args.manifest else Path(f"{args.inp}.manifest.json")
+    weights = load_manifest_weights(man_path)
+
     df = per_sample(records)
     f = funnel(df)
     ind = independent_checks(df)
     org = by_organism(df)
     yr = by_year(df)
     bp_org, bp_top10 = bioproject_stats(df)
+    est = cluster_bootstrap_reusable(df, weights=weights, n_boot=args.bootstraps, seed=args.seed)
+    ci_map = est.rename(index={"ALL (unweighted)": "ALL"})[["ci95_low", "ci95_high"]]
+    org_out = org.join(ci_map)
     variety = label_variety(df, records)
     unmapped = (df[df["habitat"].isna() & df["habitat_raw"].notna()]
                 .assign(label=lambda d: d["habitat_raw"].map(normalize_label))
@@ -281,10 +384,11 @@ def main() -> None:
     df.to_csv(out / "samples.csv", index=False)
     f.to_csv(out / "funnel.csv", index=False)
     ind.to_csv(out / "independent_checks.csv", index=False)
-    org.to_csv(out / "by_organism.csv", float_format="%.3f")
+    org_out.to_csv(out / "by_organism.csv", float_format="%.3f")
     yr.to_csv(out / "by_year.csv", float_format="%.3f")
     bp_org.to_csv(out / "bioproject_summary.csv", float_format="%.3f")
     bp_top10.to_csv(out / "bioprojects_top10.csv", index=False, float_format="%.3f")
+    est.to_csv(out / "reusable_estimates.csv", float_format="%.4f")
     variety.to_csv(out / "label_variety.csv")
     unmapped.to_csv(out / "unmapped_labels.csv", index=False)
     plot_funnel(f, out / "funnel.png", f"How many of {len(df):,} metagenome BioSamples are reusable?")
@@ -295,6 +399,26 @@ def main() -> None:
     raw_medium = sum(1 for r in records if not is_missing((r.get("attributes") or {}).get("env_medium")))
     distinct = len({normalize_label(r["attributes"]["env_medium"]) for r in records
                     if not is_missing((r.get("attributes") or {}).get("env_medium"))})
+    unw = est.loc["ALL (unweighted)"]
+    reusable_lines = [
+        f"- **Reusable by all criteria (unweighted mean across {df['organism'].nunique()} types): "
+        f"{unw['reusable']:.1%}** (95% CI: {unw['ci95_low']:.1%}–{unw['ci95_high']:.1%}; "
+        f"{int(df['reusable'].sum()):,}/{len(df):,} samples).",
+    ]
+    if "ALL (weighted)" in est.index:
+        wrow = est.loc["ALL (weighted)"]
+        reusable_lines.append(
+            f"- **Reusable by all criteria (weighted by `total_in_ncbi`): "
+            f"{wrow['reusable']:.1%}** (95% CI: {wrow['ci95_low']:.1%}–{wrow['ci95_high']:.1%})."
+        )
+    est_tbl = pd.DataFrame({
+        "n": est["n"],
+        "clusters": est["clusters"],
+        "weight": est["weight"].map("{:.1%}".format),
+        "reusable": est["reusable"].map("{:.1%}".format),
+        "ci95": [f"{r['ci95_low']:.1%}–{r['ci95_high']:.1%}" for _, r in est.iterrows()],
+    }, index=est.index)
+
     lines = [
         "# Summary",
         "",
@@ -310,8 +434,7 @@ def main() -> None:
         f"- BioProjects: **{int(bp_org.loc['ALL', 'unique_bioprojects']):,}** unique projects "
         f"(top 10 account for {bp_org.loc['ALL', 'top10_share']:.1%} of samples, "
         f"{int(bp_org.loc['ALL', 'top10_samples']):,}/{len(df):,}).",
-        f"- **Reusable by all criteria: {df['reusable'].mean():.0%}** "
-        f"({int(df['reusable'].sum()):,} samples).",
+        *reusable_lines,
         "",
         "## Funnel",
         "",
@@ -320,6 +443,10 @@ def main() -> None:
         "## Independent check pass rates",
         "",
         md_table(ind.assign(share=ind["share"].map("{:.1%}".format)), index=False),
+        "",
+        "## Reusable estimates with 95% cluster-bootstrap CIs",
+        "",
+        md_table(est_tbl),
         "",
         "## By metagenome type",
         "",
