@@ -5,9 +5,9 @@ import sys
 import analyze
 
 
-def _rec(acc, org, sub_date="2024-05-01T00:00:00Z", **attrs):
+def _rec(acc, org, sub_date="2024-05-01T00:00:00Z", bp="PRJNA1", **attrs):
     return {"accession": acc, "organism": org, "submission_date": sub_date,
-            "package": "MIMS.me.test", "attributes": attrs}
+            "bioproject": bp, "package": "MIMS.me.test", "attributes": attrs}
 
 
 GOOD = dict(collection_date="2019-06-04", geo_loc_name="Japan", lat_lon="35.0 N 139.0 E",
@@ -15,14 +15,14 @@ GOOD = dict(collection_date="2019-06-04", geo_loc_name="Japan", lat_lon="35.0 N 
             env_local_scale="human gut", env_medium="feces [ENVO:00002003]")
 
 RECORDS = [
-    _rec("S1", "human gut metagenome", sub_date="2023-01-10", **GOOD),            # reusable
-    _rec("S2", "human gut metagenome", sub_date="2024-02-10",
+    _rec("S1", "human gut metagenome", sub_date="2023-01-10", bp="PRJNA1", **GOOD),            # reusable
+    _rec("S2", "human gut metagenome", sub_date="2024-02-10", bp="PRJNA1",
          **{**GOOD, "lat_lon": "35.0, 139.0"}),                                  # bad lat_lon
-    _rec("S3", "human gut metagenome", sub_date="2024-03-10", env_medium="Stool"), # mapped, triad incomplete
-    _rec("S4", "soil metagenome", sub_date="2024-04-10",
+    _rec("S3", "human gut metagenome", sub_date="2024-03-10", bp="PRJNA2", env_medium="Stool"), # mapped, triad incomplete
+    _rec("S4", "soil metagenome", sub_date="2024-04-10", bp="PRJNA3",
          **{**GOOD, "env_medium": "feces"}),                                      # inconsistent (has triad!)
-    _rec("S5", "soil metagenome", sub_date="2025-05-10", isolation_source="biofilm"),  # unmapped
-    _rec("S6", "soil metagenome", sub_date="", collection_date="missing"),       # nothing described
+    _rec("S5", "soil metagenome", sub_date="2025-05-10", bp="PRJNA3", isolation_source="biofilm"),  # unmapped
+    _rec("S6", "soil metagenome", sub_date="", bp="", collection_date="missing"), # nothing described, no bioproject
 ]
 
 
@@ -46,6 +46,12 @@ def test_funnel_counts(tmp_path, monkeypatch):
     assert int(yr.loc["2024", "n"]) == 3
     assert "unknown" in yr.index
 
+    bp_org = analyze.pd.read_csv(out / "bioproject_summary.csv", index_col=0)
+    assert int(bp_org.loc["ALL", "unique_bioprojects"]) == 3
+    assert int(bp_org.loc["ALL", "with_bioproject"]) == 5
+    bp_top = analyze.pd.read_csv(out / "bioprojects_top10.csv")
+    assert bp_top.iloc[0]["samples"] == 2
+
     org = analyze.pd.read_csv(out / "by_organism.csv", index_col=0)
     assert org.loc["ALL", "n"] == 6
     assert abs(org.loc["human gut metagenome", "reusable"] - 1 / 3) < 1e-3
@@ -60,7 +66,7 @@ def test_funnel_counts(tmp_path, monkeypatch):
 def test_placeholders_are_unfilled_everywhere():
     placeholders = [
         "  MISSING  ", "Not Collected", "not applicable", "NOT PROVIDED",
-        " NA ", " n/a ", "Unknown", " - ", "   ", "",
+        " NA ", " n/a ", "Unknown", " - ", "   ", "", "not aplicabile", "unkown",
     ]
     recs = [
         _rec(f"P{i}", "soil metagenome",

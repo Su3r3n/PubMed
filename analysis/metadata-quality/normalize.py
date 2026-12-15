@@ -19,11 +19,12 @@ CORE_FIELDS = ["collection_date", "geo_loc_name", "lat_lon", *ENV_TRIAD]
 HABITAT_SOURCES = ["env_medium", "isolation_source", "env_local_scale",
                    "host_body_site", "raw:sample type", "env_broad_scale"]
 
-# INSDC "missing value" vocabulary plus the variants seen in practice.
+# INSDC "missing value" vocabulary plus the variants and common typos seen in practice.
 _NULL_RE = re.compile(
-    r"^\s*(missing|not[\s_]+applicable|not[\s_]+collected|not[\s_]+provided|"
-    r"restricted[\s_]+access|n\s*/\s*a|na|none|null|unknown|unspecified|"
-    r"not[\s_]+available|not[\s_]+determined)\b"
+    r"^\s*(mi(?:ss|s)ing|not[\s_]+a(?:pp|p)licab(?:le|ile|el)|"
+    r"not[\s_]+co(?:ll|l)ect(?:ed|d)|not[\s_]+provid(?:ed|e)|"
+    r"restricted[\s_]+access|n\s*/\s*a|na|none|null|unknown|unkown|"
+    r"unspecified|not[\s_]+availab(?:le|el|ile)|not[\s_]+determined)\b"
     r"|^\s*[-–—.?]+\s*$",
     re.I,
 )

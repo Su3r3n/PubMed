@@ -13,7 +13,8 @@ def test_missing_values():
         "not applicable", "Not Applicable", "not_applicable",
         "not provided", "  not  provided ", "not_provided",
         "NA", "na", " NA ", "N/A", "n/a", "  n / a  ",
-        "unknown", "UNKNOWN", " Unknown ",
+        "unknown", "UNKNOWN", " Unknown ", "unkown",
+        "not aplicabile", "not aplicable", "not colected", "mising", "not availabel",
         "-", " - ", "–", "...", "?",
     ]
     for v in placeholders:
@@ -22,7 +23,7 @@ def test_missing_values():
         assert date_quality(v) == "missing", repr(v)
         assert latlon_quality(v) == "missing", repr(v)
         assert habitat({"env_medium": v, "isolation_source": v}) == (None, None, None), repr(v)
-    for v in ["Nagano", "nasal swab", "2019", "feces"]:
+    for v in ["Nagano", "nasal swab", "2019", "feces", "Mississippi"]:
         assert not is_missing(v), v
 
 

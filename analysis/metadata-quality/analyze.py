@@ -68,6 +68,7 @@ def per_sample(records: list[dict]) -> pd.DataFrame:
         row = {
             "accession": r["accession"],
             "organism": org,
+            "bioproject": str(r.get("bioproject") or "").strip(),
             "submission_year": sub_year,
             "package": r.get("package", ""),
             "mims_package": str(r.get("package", "")).startswith(("MIMS", "MIGS", "MIMARKS")),
@@ -130,6 +131,49 @@ def by_year(df: pd.DataFrame) -> pd.DataFrame:
     g["reusable_n"] = g["reusable_n"].astype(int)
     order = sorted(g.index, key=lambda y: (y == "unknown", y))
     return g.loc[order]
+
+
+def _bp_group_metrics(sub: pd.DataFrame) -> pd.Series:
+    n = len(sub)
+    bp = sub["bioproject"][sub["bioproject"] != ""]
+    counts = bp.value_counts()
+    top10 = int(counts.head(10).sum())
+    return pd.Series({
+        "n": int(n),
+        "with_bioproject": int(len(bp)),
+        "unique_bioprojects": int(counts.shape[0]),
+        "top10_samples": top10,
+        "top10_share": top10 / n if n else 0.0,
+    })
+
+
+def bioproject_stats(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return per-organism BioProject concentration and overall top-10 projects."""
+    rows = []
+    for org, sub in df.groupby("organism", sort=True):
+        s = _bp_group_metrics(sub)
+        s.name = org
+        rows.append(s)
+    all_s = _bp_group_metrics(df)
+    all_s.name = "ALL"
+    rows.append(all_s)
+    by_org = pd.DataFrame(rows)
+    for col in ("n", "with_bioproject", "unique_bioprojects", "top10_samples"):
+        by_org[col] = by_org[col].astype(int)
+
+    non_empty = df[df["bioproject"] != ""]
+    if non_empty.empty:
+        top10 = pd.DataFrame(columns=["bioproject", "samples", "share", "reusable"])
+    else:
+        top10 = (
+            non_empty.groupby("bioproject")
+            .agg(samples=("accession", "size"), reusable=("reusable", "mean"))
+            .sort_values("samples", ascending=False)
+            .head(10)
+            .assign(share=lambda d: d["samples"] / len(df))
+            .reset_index()[["bioproject", "samples", "share", "reusable"]]
+        )
+    return by_org, top10
 
 
 def by_organism(df: pd.DataFrame) -> pd.DataFrame:
@@ -227,6 +271,7 @@ def main() -> None:
     ind = independent_checks(df)
     org = by_organism(df)
     yr = by_year(df)
+    bp_org, bp_top10 = bioproject_stats(df)
     variety = label_variety(df, records)
     unmapped = (df[df["habitat"].isna() & df["habitat_raw"].notna()]
                 .assign(label=lambda d: d["habitat_raw"].map(normalize_label))
@@ -238,6 +283,8 @@ def main() -> None:
     ind.to_csv(out / "independent_checks.csv", index=False)
     org.to_csv(out / "by_organism.csv", float_format="%.3f")
     yr.to_csv(out / "by_year.csv", float_format="%.3f")
+    bp_org.to_csv(out / "bioproject_summary.csv", float_format="%.3f")
+    bp_top10.to_csv(out / "bioprojects_top10.csv", index=False, float_format="%.3f")
     variety.to_csv(out / "label_variety.csv")
     unmapped.to_csv(out / "unmapped_labels.csv", index=False)
     plot_funnel(f, out / "funnel.png", f"How many of {len(df):,} metagenome BioSamples are reusable?")
@@ -260,6 +307,9 @@ def main() -> None:
         f"- `env_medium` carries an ENVO term ID: {df['envo_env_medium'].mean():.0%}.",
         f"- Valid MIxS `lat_lon`: {(df['latlon_quality'] == 'valid').mean():.0%}; "
         f"ISO 8601 `collection_date`: {(df['date_quality'] == 'iso').mean():.0%}.",
+        f"- BioProjects: **{int(bp_org.loc['ALL', 'unique_bioprojects']):,}** unique projects "
+        f"(top 10 account for {bp_org.loc['ALL', 'top10_share']:.1%} of samples, "
+        f"{int(bp_org.loc['ALL', 'top10_samples']):,}/{len(df):,}).",
         f"- **Reusable by all criteria: {df['reusable'].mean():.0%}** "
         f"({int(df['reusable'].sum()):,} samples).",
         "",
@@ -280,6 +330,10 @@ def main() -> None:
         "",
         md_table(yr[["n", "env_mapped", "triad_complete", "latlon_valid", "reusable", "reusable_n"]]
                  .astype(object).map(lambda v: f"{v:.0%}" if isinstance(v, float) else v)),
+        "",
+        "## BioProject concentration",
+        "",
+        md_table(bp_org.assign(top10_share=bp_org["top10_share"].map("{:.1%}".format))),
         "",
         f"Top unmapped labels are in `unmapped_labels.csv` ({len(unmapped):,} distinct).",
     ]
