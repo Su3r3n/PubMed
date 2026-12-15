@@ -6,12 +6,15 @@ package eutils
 
 import (
 	"context"
+	"crypto/tls"
+	"crypto/x509"
 	"encoding/json"
 	"fmt"
 	"io"
 	"math/rand"
 	"net/http"
 	"net/url"
+	"os"
 	"strconv"
 	"time"
 )
@@ -40,10 +43,26 @@ func NewClient(apiKey, tool, email string, rps int) *Client {
 		APIKey:     apiKey,
 		Tool:       tool,
 		Email:      email,
-		HTTP:       &http.Client{Timeout: 60 * time.Second},
+		HTTP:       newHTTPClient(),
 		MaxRetries: 5,
 		tick:       time.NewTicker(time.Second / time.Duration(rps)).C,
 	}
+}
+
+func newHTTPClient() *http.Client {
+	tr := http.DefaultTransport.(*http.Transport).Clone()
+	if certFile := os.Getenv("SSL_CERT_FILE"); certFile != "" {
+		if pem, err := os.ReadFile(certFile); err == nil {
+			pool, err := x509.SystemCertPool()
+			if err != nil || pool == nil {
+				pool = x509.NewCertPool()
+			}
+			if pool.AppendCertsFromPEM(pem) {
+				tr.TLSClientConfig = &tls.Config{RootCAs: pool}
+			}
+		}
+	}
+	return &http.Client{Timeout: 60 * time.Second, Transport: tr}
 }
 
 // History is the server-side result set that ESearch leaves on NCBI.

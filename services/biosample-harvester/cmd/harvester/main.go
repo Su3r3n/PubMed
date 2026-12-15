@@ -104,7 +104,7 @@ func main() {
 
 	m.FinishedAt = time.Now().UTC()
 	mf, _ := json.MarshalIndent(m, "", "  ")
-	manPath := strings.TrimSuffix(*out, filepath.Ext(*out)) + ".manifest.json"
+	manPath := *out + ".manifest.json"
 	if err := os.WriteFile(manPath, mf, 0o644); err != nil {
 		log.Fatal(err)
 	}
